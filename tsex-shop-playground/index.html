@@ -3027,7 +3027,7 @@
       `;
     }
 
-    function submitOrder() {
+    async function submitOrder() {
       const t = I18N[state.lang];
       const phone = (state.phone || "").trim();
       const address = (state.address || "").trim();
@@ -3085,8 +3085,20 @@
       };
 
       try {
-        if (inTelegram && tg.HapticFeedback) tg.HapticFeedback.notificationOccurred("success");
-        if (inTelegram && typeof tg.sendData === "function") {
+        if (inTelegram && tg && tg.initData) {
+          const res = await fetch(getApiBase() + "/api/order", {
+            method: "POST",
+            headers: getAuthHeaders({ "Content-Type": "application/json" }),
+            body: JSON.stringify(payload)
+          });
+          const data = await res.json().catch(() => ({}));
+          if (!res.ok || !data.ok) {
+            showToast("Ошибка отправки заказа — попробуйте снова");
+            return;
+          }
+          if (tg.HapticFeedback) tg.HapticFeedback.notificationOccurred("success");
+        } else if (inTelegram && typeof tg.sendData === "function") {
+          if (tg.HapticFeedback) tg.HapticFeedback.notificationOccurred("success");
           tg.sendData(JSON.stringify(payload));
         } else {
           fetch(getApiBase() + "/api/order", {
@@ -3095,7 +3107,12 @@
             body: JSON.stringify(payload)
           }).catch(() => {});
         }
-      } catch (e) {}
+      } catch (e) {
+        if (inTelegram && tg && tg.initData) {
+          showToast("Ошибка отправки заказа — попробуйте снова");
+          return;
+        }
+      }
 
       showToast(t.orderToast);
       state.cart = {};
