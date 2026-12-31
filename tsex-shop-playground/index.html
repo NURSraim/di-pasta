@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>DI PASTA · Домашние полуфабрикаты</title>
+  <title>DI PASTA · Всё по времени</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Cormorant+Garamond:ital,wght@1,600;1,700&family=Manrope:wght@400;500;600;700;800&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
@@ -24,7 +24,7 @@
       --ink-soft: #586049;
       --ink-muted: #848A76;
       --outer-bg: #171A12;
-      --shadow-food: drop-shadow(0 18px 24px rgba(28, 34, 14, 0.30)) drop-shadow(0 4px 6px rgba(28, 34, 14, 0.16));
+      --shadow-food: drop-shadow(0 12px 14px rgba(28, 34, 14, 0.24));
       --shadow-pill: 0 8px 20px rgba(178, 68, 30, 0.35);
       --font-display: 'Oswald', sans-serif;
       --font-script: 'Caveat', cursive;
@@ -78,12 +78,7 @@
     }
 
     .paper-grain {
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      opacity: 0.055;
-      z-index: 90;
-      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+      display: none;
     }
 
     body.in-tg { padding: 0; background: var(--ivory); }
@@ -359,67 +354,229 @@
       box-shadow: 0 4px 10px rgba(79, 106, 41, 0.28);
     }
 
-    /* Overlapping Row: LEFT = Search Bar, RIGHT = Tomato Cart Square */
+    /* Overlapping Row: LEFT = Expanding Search Widget + Linux-style Menu Toggle, RIGHT = Tomato Cart Square */
     .overlap-bar {
       position: relative;
       z-index: 28;
       display: flex;
-      align-items: stretch;
-      gap: 12px;
+      align-items: center;
+      gap: 10px;
       padding: 0 16px;
       margin-top: -2px;
     }
 
-    .search-block {
+    .overlap-left {
+      position: relative;
       flex: 1;
+      height: 60px;
+      min-width: 0;
+    }
+
+    /* Collapsible search pill -> expands smoothly across .overlap-left */
+    .search-block {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 58px;
+      height: 60px;
+      z-index: 6;
       background: var(--ivory-soft);
       border: 2px solid var(--moss);
-      border-radius: 26px;
+      border-radius: 24px;
       display: flex;
       align-items: center;
       gap: 8px;
       padding: 0 14px;
-      height: 62px;
-      box-shadow: 0 10px 24px rgba(32, 38, 22, 0.12);
-      transition: box-shadow 0.2s, border-color 0.2s;
+      overflow: hidden;
+      cursor: pointer;
+      box-shadow: 0 8px 18px rgba(32, 38, 22, 0.11);
+      transition:
+        width 0.34s cubic-bezier(0.22, 1, 0.36, 1),
+        border-color 0.2s ease,
+        box-shadow 0.22s ease,
+        background-color 0.2s ease;
+      will-change: width;
     }
-    .search-block:focus-within {
+    .search-block:not(.open) {
+      justify-content: center;
+      padding: 0;
+    }
+    .search-block:not(.open):active {
+      transform: scale(0.95);
+    }
+    .search-block.open {
+      width: 100%;
+      cursor: text;
       border-color: var(--tomato);
-      box-shadow: 0 12px 28px rgba(178, 68, 30, 0.18);
+      box-shadow: 0 10px 24px rgba(178, 68, 30, 0.18);
+    }
+    .search-icon-btn {
+      border: none;
+      background: transparent;
+      padding: 0;
+      display: grid;
+      place-items: center;
+      width: 24px;
+      height: 24px;
+      flex-shrink: 0;
+      cursor: pointer;
+      color: var(--moss);
+      transition: color 0.2s ease;
+    }
+    .search-block.open .search-icon-btn {
+      color: var(--tomato);
     }
     .search-icon {
-      width: 19px;
-      height: 19px;
-      color: var(--moss);
+      width: 20px;
+      height: 20px;
+      color: inherit;
       flex-shrink: 0;
     }
     .search-input {
-      flex: 1;
+      position: absolute;
+      width: 0;
+      flex: 0 0 0;
       min-width: 0;
+      opacity: 0;
+      pointer-events: none;
       border: none;
       background: transparent;
       outline: none;
       font-family: var(--font-body);
-      font-size: 14.5px;
+      font-size: 14px;
       font-weight: 600;
       color: var(--ink);
       user-select: text;
+      transition: opacity 0.2s ease 0.08s;
+    }
+    .search-block.open .search-input {
+      position: static;
+      flex: 1;
+      width: auto;
+      opacity: 1;
+      pointer-events: auto;
     }
     .search-input::placeholder { color: var(--ink-muted); font-weight: 500; }
     .search-clear {
       border: none;
       background: var(--ivory-deep);
       color: var(--ink-soft);
-      width: 24px;
-      height: 24px;
+      width: 26px;
+      height: 26px;
       border-radius: 50%;
-      font-size: 13px;
+      font-size: 15px;
       font-weight: 800;
+      line-height: 1;
       cursor: pointer;
       display: none;
       place-items: center;
+      flex-shrink: 0;
+      transition: background-color 0.16s ease, color 0.16s ease;
     }
-    .search-clear.show { display: grid; }
+    .search-clear:hover {
+      background: rgba(178, 68, 30, 0.14);
+      color: var(--tomato);
+    }
+    .search-block.open .search-clear {
+      display: grid;
+    }
+
+    /* Linux / GNOME-style smooth sliding segmented switch: Основное | Kids */
+    .seg-switch {
+      position: absolute;
+      left: 68px;
+      right: 0;
+      top: 0;
+      height: 60px;
+      z-index: 2;
+      background: rgba(236, 226, 207, 0.92);
+      border: 2px solid rgba(79, 106, 41, 0.36);
+      border-radius: 24px;
+      padding: 4px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: stretch;
+      box-shadow: inset 0 2px 6px rgba(32, 38, 22, 0.08), 0 8px 18px rgba(32, 38, 22, 0.08);
+      transition: opacity 0.22s ease, transform 0.30s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: opacity, transform;
+    }
+    .overlap-left.search-open .seg-switch {
+      opacity: 0;
+      transform: translateX(14px) scale(0.95);
+      pointer-events: none;
+    }
+    .seg-thumb {
+      position: absolute;
+      top: 4px;
+      bottom: 4px;
+      left: 4px;
+      width: calc(50% - 4px);
+      border-radius: 19px;
+      background: linear-gradient(145deg, #5A7A2E, var(--moss-dark));
+      box-shadow: 0 4px 12px rgba(45, 63, 21, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+      transform: translateX(0%);
+      transition:
+        transform 0.34s cubic-bezier(0.22, 1, 0.36, 1),
+        background 0.3s ease,
+        box-shadow 0.3s ease;
+      will-change: transform;
+      pointer-events: none;
+    }
+    .seg-switch.is-kids .seg-thumb {
+      transform: translateX(100%);
+      background: linear-gradient(145deg, #D9772B, var(--tomato));
+      box-shadow: 0 4px 12px rgba(178, 68, 30, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+    }
+    .seg-opt {
+      position: relative;
+      z-index: 2;
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      font-family: var(--font-display);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+      border-radius: 19px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: color 0.24s ease;
+      padding: 0 6px;
+      white-space: nowrap;
+    }
+    .seg-opt.active {
+      color: var(--ivory);
+    }
+
+    /* Subtle natural-juices line shown only in Kids mode */
+    .kids-note-bar {
+      position: relative;
+      z-index: 16;
+      margin: 8px 18px 0;
+      padding: 7px 14px;
+      border-radius: 99px;
+      background: rgba(251, 239, 226, 0.96);
+      border: 1.5px solid rgba(178, 68, 30, 0.28);
+      color: #8D3616;
+      font-family: var(--font-body);
+      font-size: 11.5px;
+      font-weight: 700;
+      text-align: center;
+      letter-spacing: 0.01em;
+      box-shadow: 0 4px 12px rgba(32, 38, 22, 0.09);
+      display: none;
+    }
+    .kids-note-bar.show {
+      display: block;
+      animation: kidsNoteIn 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    @keyframes kidsNoteIn {
+      from { opacity: 0; transform: translateY(-6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
 
     .cart-square {
       width: 68px;
@@ -568,10 +725,12 @@
     .dish-photo {
       width: 236px;
       max-width: 126%;
+      max-height: 204px;
+      object-fit: contain;
       height: auto;
       display: block;
       filter: var(--shadow-food);
-      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
       position: relative;
       z-index: 4;
     }
@@ -883,11 +1042,10 @@
     .backdrop {
       position: absolute;
       inset: 0;
-      background: rgba(20, 24, 12, 0.60);
-      backdrop-filter: blur(5px);
+      background: rgba(20, 24, 12, 0.62);
       opacity: 0;
       pointer-events: none;
-      transition: opacity 0.25s ease;
+      transition: opacity 0.22s ease;
       z-index: 60;
     }
     .backdrop.open { opacity: 1; pointer-events: auto; }
@@ -1024,11 +1182,80 @@
     }
     .poster-dish-img {
       width: 282px;
-      max-width: 76%;
+      max-width: 78%;
+      max-height: 232px;
+      object-fit: contain;
       height: auto;
       display: block;
-      filter: drop-shadow(0 24px 28px rgba(24, 28, 12, 0.36)) drop-shadow(0 6px 10px rgba(24, 28, 12, 0.18));
-      transform: rotate(3deg);
+      filter: drop-shadow(0 16px 18px rgba(24, 28, 12, 0.30));
+      transform: rotate(2.5deg);
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.16s ease;
+    }
+    .poster-dish-img.swapping {
+      opacity: 0.35;
+      transform: rotate(1deg) scale(0.95);
+    }
+
+    /* Multi-angle & packaging gallery switcher inside detail sheet */
+    .poster-gallery-wrap {
+      padding: 6px 20px 2px;
+      position: relative;
+      z-index: 8;
+    }
+    .poster-gallery-lbl {
+      font-family: var(--font-display);
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      margin-bottom: 7px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .poster-gallery {
+      display: flex;
+      gap: 7px;
+      overflow-x: auto;
+      padding: 2px 2px 6px;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+    }
+    .poster-gallery::-webkit-scrollbar { display: none; }
+    .pg-thumb {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      border: 1.5px solid rgba(79, 106, 41, 0.28);
+      background: rgba(255, 255, 255, 0.72);
+      color: var(--ink);
+      border-radius: 14px;
+      padding: 5px 11px 5px 6px;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: all 0.16s ease;
+    }
+    .pg-thumb:active { transform: scale(0.96); }
+    .pg-thumb.active {
+      background: var(--moss);
+      border-color: var(--moss);
+      color: var(--ivory);
+      box-shadow: 0 6px 14px rgba(57, 80, 27, 0.24);
+    }
+    .pg-thumb img {
+      width: 38px;
+      height: 28px;
+      object-fit: contain;
+      display: block;
+      flex-shrink: 0;
+    }
+    .pg-thumb span {
+      font-family: var(--font-display);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      white-space: nowrap;
     }
 
     /* Bottom counter-slanted organic trapezoid in FRESH OLIVE/SALATOVY holding PRICE */
@@ -2075,15 +2302,25 @@
 
         <div class="timer-stops" id="timerStops"></div>
 
-        <!-- LEFT = Search, RIGHT = Tomato Cart Square -->
+        <!-- LEFT = Collapsible Search Widget + Linux-style Основное|Kids Switch, RIGHT = Tomato Cart Square -->
         <div class="overlap-bar">
-          <div class="search-block">
-            <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
-              <circle cx="11" cy="11" r="7"></circle>
-              <path d="M20 20l-3.8-3.8"></path>
-            </svg>
-            <input class="search-input" id="searchInput" type="text" placeholder="Поиск: хинкали, манты, самса..." oninput="onSearch(this.value)" />
-            <button class="search-clear" id="searchClear" onclick="clearSearch()">×</button>
+          <div class="overlap-left" id="overlapLeft">
+            <div class="search-block" id="searchBlock" onclick="openSearchBar()">
+              <button type="button" class="search-icon-btn" aria-label="Поиск" onclick="event.stopPropagation(); openSearchBar();">
+                <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+                  <circle cx="11" cy="11" r="7"></circle>
+                  <path d="M20 20l-3.8-3.8"></path>
+                </svg>
+              </button>
+              <input class="search-input" id="searchInput" type="text" placeholder="Поиск: хинкали, манты, самса..." oninput="onSearch(this.value)" onkeydown="if(event.key==='Escape')closeSearchBar(true)" />
+              <button type="button" class="search-clear" id="searchClear" aria-label="Закрыть поиск" onclick="event.stopPropagation(); handleSearchDismiss();">×</button>
+            </div>
+
+            <div class="seg-switch" id="menuSegSwitch" role="tablist" aria-label="Раздел меню">
+              <div class="seg-thumb" aria-hidden="true"></div>
+              <button type="button" class="seg-opt active" id="segMainBtn" role="tab" aria-pressed="true" onclick="setMenuTab('main')">Основное</button>
+              <button type="button" class="seg-opt" id="segKidsBtn" role="tab" aria-pressed="false" onclick="setMenuTab('kids')">Kids</button>
+            </div>
           </div>
 
           <button class="cart-square" id="cartSquare" onclick="openCart()" aria-label="Корзина">
@@ -2097,9 +2334,10 @@
         </div>
 
         <div class="filter-summary">
-          <div class="fs-script" id="fsScript">Всё меню DI PASTA</div>
-          <div class="fs-meta" id="fsMeta">7 разделов</div>
+          <div class="fs-script" id="fsScript">Основное меню</div>
+          <div class="fs-meta" id="fsMeta">6 разделов</div>
         </div>
+        <div class="kids-note-bar" id="kidsNoteBar">Натуральные овощные соки · без красителей и острого</div>
       </div>
 
       <!-- CONTINUOUS ZIG-ZAG RIBBON + AIRY, LARGE CUT-OUT FOOD POSTERS -->
@@ -2202,14 +2440,22 @@
         allLabel: "ВСЁ",
         allSub: "по времени",
         minShort: "мин",
-        allSummary: "Всё меню DI PASTA",
+        allSummary: "Основное меню DI PASTA",
+        kidsSummary: "Kids Menu · для детей",
+        searchSummary: "Поиск по всему меню",
+        kidsNote: "Натуральные овощные соки · без красителей и острого",
+        segMain: "Основное",
+        segKids: "Kids",
         filteredSummary: (m) => `Успеешь за ${m} мин`,
+        filteredKidsSummary: (m) => `Kids · за ${m} мин`,
         dishesWord: (n) => n === 1 ? "раздел" : (n < 5 ? "раздела" : "разделов"),
         emptyTitle: "За это время пусто!",
         emptySub: "Покрути таймер вправо или сбрось поиск.",
         resetBtn: "Показать всё меню",
         cookHeader: "Способ приготовления",
         ingHeader: "Состав",
+        galleryHeader: "Фото и упаковка",
+        photosWord: (n) => n === 1 ? "фото" : "фото",
         scrollHint: "состав и приготовление",
         readyIn: "из морозилки на стол",
         addToCart: "Добавить в корзину",
@@ -2238,14 +2484,22 @@
         allLabel: "HAMMA",
         allSub: "vaqt bo‘yicha",
         minShort: "daq",
-        allSummary: "Barcha DI PASTA menyusi",
+        allSummary: "Asosiy DI PASTA menyusi",
+        kidsSummary: "Kids Menu · bolalar uchun",
+        searchSummary: "Butun menyu bo‘yicha qidiruv",
+        kidsNote: "Tabiiy sabzavot sharbati · bo‘yoqlarsiz va achchiqsiz",
+        segMain: "Asosiy",
+        segKids: "Kids",
         filteredSummary: (m) => `${m} daqiqada tayyor`,
+        filteredKidsSummary: (m) => `Kids · ${m} daqiqada`,
         dishesWord: () => "ta bo‘lim",
         emptyTitle: "Bu vaqtda bo‘sh!",
         emptySub: "Taymerni o‘ngga burang yoki qidiruvni tozalang.",
         resetBtn: "Hammasini ko‘rsatish",
         cookHeader: "Tayyorlash usuli",
         ingHeader: "Tarkibi",
+        galleryHeader: "Foto va qadoq",
+        photosWord: () => "ta foto",
         scrollHint: "tarkibi va tayyorlash",
         readyIn: "muzlatkichdan dasturxongacha",
         addToCart: "Savatga qo‘shish",
@@ -2270,133 +2524,305 @@
 
     const TIMER_STOPS = [0, 7, 12, 20, 25, 35];
 
-    /* Grouped into 7 airy, zero-duplicate poster cards containing ALL 26 real DI PASTA items & exact prices! */
+    /* Grouped into 7 airy poster cards with REAL DI PASTA studio cutouts, multi-angle galleries & exact prices! */
     const PRODUCTS = [
       {
         id: "vareniki",
-        img: "assets/vareniki.png",
+        img: "assets/real/vareniki_board.webp",
         cookMin: 5,
         script: { ru: "домашние начинки", uz: "uy klassikasi" },
         title: { ru: "Вареники и кюрза", uz: "Varenik va kyurza" },
-        desc: { ru: "С картошкой, нежным творогом или азербайджанская кюрза.", uz: "Kartoshka, tvorog yoki ozarbayjon kyurzasi." },
-        cookFull: { ru: "Опустите в кипящую подсоленную воду. Вареники варите 4–5 минут после всплытия, кюрзу — 8–10 минут. Подавайте со сливочным маслом или сметаной.", uz: "Qaynayotgan suvda suzib chiqqach vareniklarni 4–5 daqiqa, kyurzani 8–10 daqiqa pishiring." },
-        ing: { ru: "Картошка с маслом и луком · Творог с сахаром · Кюрза: баранина, говядина, зелень и восточные специи.", uz: "Kartoshka va sariyog‘ · Tvorog · Kyurza: qo‘y va mol go‘shti, ko‘katlar." },
+        desc: {
+          ru: "Нежные вареники с картошкой или творогом и азербайджанская кюрза с ручной косичкой.",
+          uz: "Kartoshka yoki tvorogli yumshoq vareniklar va qo‘lda o‘rilgan ozarbayjon kyurzasi."
+        },
+        cookFull: {
+          ru: "Опустите замороженные изделия в кипящую подсоленную воду и аккуратно помешайте. Вареники варите 4–5 минут после всплытия, кюрзу — 8–10 минут. Подавайте со сливочным маслом, сметаной, свежим укропом или сумахом.",
+          uz: "Muzlatilgan mahsulotni qaynayotgan tuzli suvga solib sekin aralashtiring. Vareniklarni suzib chiqqach 4–5 daqiqa, kyurzani 8–10 daqiqa pishiring. Sariyog‘, smetana va ko‘katlar bilan torting."
+        },
+        ing: {
+          ru: "Тонкое домашнее тесто из муки высшего сорта. Картофель со сливочным маслом и жареным луком · Фермерский творог · Кюрза: отборная баранина и говядина, зелень и восточные специи. Фасовка в крафт-чашах и лотках по 400 и 800 г.",
+          uz: "Oliy navli undan yupqa uy xamiri. Sariyog‘li kartoshka · Yangi tvorog · Kyurza: qo‘y va mol go‘shti, ko‘katlar va ziravorlar. 400 va 800 g kraft qadoqlarda."
+        },
+        gallery: [
+          { src: "assets/real/vareniki_board.webp", label: { ru: "Вареники на доске", uz: "Varenik taxtada" } },
+          { src: "assets/real/vareniki_pack.webp", label: { ru: "Крафт-чаша", uz: "Kraft idishda" } },
+          { src: "assets/real/vareniki_closed.webp", label: { ru: "С крышкой", uz: "Qopqoqli qadoq" } },
+          { src: "assets/real/kyurza_board.webp", label: { ru: "Кюрза на доске", uz: "Kyurza taxtada" } },
+          { src: "assets/real/kyurza_pack.webp", label: { ru: "Кюрза в лотке", uz: "Kyurza lotokda" } },
+          { src: "assets/real/kyurza_cooked.webp", label: { ru: "Готовая кюрза", uz: "Tayyor kyurza" } }
+        ],
         variants: [
-          { label: { ru: "Картошка 400г", uz: "Kartoshka 400g" }, price: 32000 },
-          { label: { ru: "Картошка 800г", uz: "Kartoshka 800g" }, price: 64000 },
-          { label: { ru: "Творог 400г", uz: "Tvorog 400g" }, price: 52000 },
-          { label: { ru: "Творог 800г", uz: "Tvorog 800g" }, price: 104000 },
-          { label: { ru: "Кюрза 400г", uz: "Kyurza 400g" }, price: 82000 },
-          { label: { ru: "Кюрза 800г", uz: "Kyurza 800g" }, price: 164000 }
+          { label: { ru: "Картошка 400г", uz: "Kartoshka 400g" }, price: 32000, img: "assets/real/vareniki_board.webp" },
+          { label: { ru: "Картошка 800г", uz: "Kartoshka 800g" }, price: 64000, img: "assets/real/vareniki_pack.webp" },
+          { label: { ru: "Творог 400г", uz: "Tvorog 400g" }, price: 52000, img: "assets/real/vareniki_board.webp" },
+          { label: { ru: "Творог 800г", uz: "Tvorog 800g" }, price: 104000, img: "assets/real/vareniki_closed.webp" },
+          { label: { ru: "Кюрза 400г", uz: "Kyurza 400g" }, price: 82000, img: "assets/real/kyurza_board.webp" },
+          { label: { ru: "Кюрза 800г", uz: "Kyurza 800g" }, price: 164000, img: "assets/real/kyurza_pack.webp" }
         ]
       },
       {
         id: "pelmeni",
-        img: "assets/pelmeni.png",
+        img: "assets/real/chuchvara_board.webp",
         cookMin: 7,
         script: { ru: "чучвара и дюшбара", uz: "chuchvara va dyushbara" },
         title: { ru: "Пельмени", uz: "Chuchvara" },
-        desc: { ru: "Тонкое тесто и сочная баранина или говядина. Фасовка 400 и 800 гр.", uz: "Yupqa xamir, qo‘y yoki mol go‘shti. 400 va 800 gr." },
-        cookFull: { ru: "Опустите в кипящую подсоленную воду или бульон. Дюшбару варите 5–6 минут, чучвару — 6–7 минут после всплытия. Подавайте с маслом и зеленью.", uz: "Qaynayotgan suv yoki sho‘rvada suzib chiqqach 5–7 daqiqa pishiring." },
-        ing: { ru: "Домашнее пшеничное тесто, отборная говядина или баранина, репчатый лук, соль и ароматные специи.", uz: "Uy xamiri, mol yoki qo‘y go‘shti, piyoz, tuz va ziravorlar." },
+        desc: {
+          ru: "Домашняя чучвара и миниатюрная дюшбара ручной лепки в удобных крафт-чашах 400 и 800 г.",
+          uz: "Qo‘lda tugilgan yirik chuchvara va mayda dyushbara — 400 va 800 g kraft idishlarda."
+        },
+        cookFull: {
+          ru: "Забросьте замороженные пельмени в кипящую подсоленную воду или наваристый бульон. Миниатюрную дюшбару варите 4–5 минут, чучвару — 6–7 минут после всплытия. Подавайте со сливочным маслом, свежей зеленью и сметаной.",
+          uz: "Muzlatilgan chuchvarani qaynayotgan tuzli suv yoki sho‘rvaga soling. Dyushbarani suzib chiqqach 4–5 daqiqa, chuchvarani 6–7 daqiqa pishiring. Sariyog‘, smetana va ko‘katlar bilan torting."
+        },
+        ing: {
+          ru: "Эластичное домашнее тесто, сочный фарш из отборной говядины или баранины, репчатый лук, соль и свежемолотый чёрный перец. Упакованы в плотные крафт-чаши по 400 г и 800 г с герметичной крышкой.",
+          uz: "Elastik uy xamiri, saralangan mol yoki qo‘y go‘shti qiymasi, piyoz, tuz va qora murch. 400 g va 800 g qopqoqli kraft idishlarda."
+        },
+        gallery: [
+          { src: "assets/real/chuchvara_board.webp", label: { ru: "Чучвара на доске", uz: "Chuchvara taxtada" } },
+          { src: "assets/real/chuchvara_pack.webp", label: { ru: "Крафт-чаша", uz: "Kraft idishda" } },
+          { src: "assets/real/chuchvara_duo.webp", label: { ru: "400г и 800г", uz: "400g va 800g" } },
+          { src: "assets/real/dyushbara_board.webp", label: { ru: "Дюшбара на доске", uz: "Dyushbara taxtada" } },
+          { src: "assets/real/dyushbara_duo.webp", label: { ru: "Дюшбара 400/800г", uz: "Dyushbara 400/800g" } }
+        ],
         variants: [
-          { label: { ru: "Чучвара гов. 400г", uz: "Chuchvara mol 400g" }, price: 64000 },
-          { label: { ru: "Чучвара гов. 800г", uz: "Chuchvara mol 800g" }, price: 128000 },
-          { label: { ru: "Чучвара бар. 400г", uz: "Chuchvara qo‘y 400g" }, price: 74000 },
-          { label: { ru: "Чучвара бар. 800г", uz: "Chuchvara qo‘y 800g" }, price: 140000 },
-          { label: { ru: "Дюшбара гов. 400г", uz: "Dyushbara mol 400g" }, price: 62000 },
-          { label: { ru: "Дюшбара гов. 800г", uz: "Dyushbara mol 800g" }, price: 124000 },
-          { label: { ru: "Дюшбара бар. 400г", uz: "Dyushbara qo‘y 400g" }, price: 61500 },
-          { label: { ru: "Дюшбара бар. 800г", uz: "Dyushbara qo‘y 800g" }, price: 125000 }
+          { label: { ru: "Чучвара гов. 400г", uz: "Chuchvara mol 400g" }, price: 64000, img: "assets/real/chuchvara_board.webp" },
+          { label: { ru: "Чучвара гов. 800г", uz: "Chuchvara mol 800g" }, price: 128000, img: "assets/real/chuchvara_duo.webp" },
+          { label: { ru: "Чучвара бар. 400г", uz: "Chuchvara qo‘y 400g" }, price: 74000, img: "assets/real/chuchvara_pack.webp" },
+          { label: { ru: "Чучвара бар. 800г", uz: "Chuchvara qo‘y 800g" }, price: 140000, img: "assets/real/chuchvara_duo.webp" },
+          { label: { ru: "Дюшбара гов. 400г", uz: "Dyushbara mol 400g" }, price: 62000, img: "assets/real/dyushbara_board.webp" },
+          { label: { ru: "Дюшбара гов. 800г", uz: "Dyushbara mol 800g" }, price: 124000, img: "assets/real/dyushbara_duo.webp" },
+          { label: { ru: "Дюшбара бар. 400г", uz: "Dyushbara qo‘y 400g" }, price: 61500, img: "assets/real/dyushbara_board.webp" },
+          { label: { ru: "Дюшбара бар. 800г", uz: "Dyushbara qo‘y 800g" }, price: 125000, img: "assets/real/dyushbara_duo.webp" }
         ]
       },
       {
         id: "khinkali",
-        img: "assets/khinkali.png",
+        img: "assets/real/khinkali_lamb_board.webp",
         cookMin: 12,
         script: { ru: "с горячим бульоном", uz: "issiq sho‘rva bilan" },
         title: { ru: "Хинкали", uz: "Xinkali" },
-        desc: { ru: "Рубленая баранина, сочная говядина или тянущийся сыр с помидорами.", uz: "Qo‘y go‘shti, mol go‘shti yoki pishloq va pomidor bilan." },
-        cookFull: { ru: "Опустите замороженные хинкали в кипящую подсоленную воду, аккуратно раскрутите воду и варите 10–12 минут. Посыпьте свежемолотым чёрным перцем!", uz: "Qaynayotgan tuzli suvga solib 10–12 daqiqa pishiring. Ustiga qora murch seping!" },
-        ing: { ru: "Тонкое пшеничное тесто, рубленая баранина / говяжий фарш / сыр и свежие помидоры, лук, зелень, чеснок, специи.", uz: "Bug‘doy uni, qo‘y/mol go‘shti yoki pishloq va pomidor, piyoz, ko‘kat, ziravorlar." },
+        desc: {
+          ru: "Сочная баранина (10 шт), говядина (8 шт) или золотистые хинкали с сыром и томатами (8 шт).",
+          uz: "Qo‘y go‘shti (10 dona), mol go‘shti (8 dona) yoki pishloq va pomidorli oltin xinkali (8 dona)."
+        },
+        cookFull: {
+          ru: "Опустите замороженные хинкали в большую кастрюлю с кипящей подсоленной водой, аккуратно раскрутите воду и варите 10–12 минут. Подавайте горячими, щедро посыпав свежемолотым чёрным перцем!",
+          uz: "Muzlatilgan xinkalini katta qozonda qaynayotgan tuzli suvga solib 10–12 daqiqa pishiring. Issiq holda ustiga qora murch sepib torting!"
+        },
+        ing: {
+          ru: "Упругое пшеничное тесто (в сырных — с натуральной куркумой), сочная баранина или говядина с зеленью, чесноком и специями либо тянущийся сыр со свежими томатами. Упакованы в крафт-лотки с прозрачной крышкой.",
+          uz: "Pishiq bug‘doy xamiri (pishloqlisida tabiiy kurkuma), qo‘y/mol go‘shti yoki cho‘ziluvchan pishloq va pomidor, ko‘kat, ziravorlar. Shaffof qopqoqli kraft lotokda."
+        },
+        gallery: [
+          { src: "assets/real/khinkali_lamb_board.webp", label: { ru: "Баранина 10 шт", uz: "Qo‘y 10 dona" } },
+          { src: "assets/real/khinkali_lamb_pack.webp", label: { ru: "Лоток баранина", uz: "Lotok qo‘y" } },
+          { src: "assets/real/khinkali_beef_board.webp", label: { ru: "Говядина 8 шт", uz: "Mol 8 dona" } },
+          { src: "assets/real/khinkali_beef_pack.webp", label: { ru: "Лоток говядина", uz: "Lotok mol" } },
+          { src: "assets/real/khinkali_cheese_board.webp", label: { ru: "Сыр и томаты", uz: "Pishloq-pomidor" } },
+          { src: "assets/real/khinkali_cheese_pack.webp", label: { ru: "Лоток сырные", uz: "Lotok pishloqli" } }
+        ],
         variants: [
-          { label: { ru: "Баранина 10 шт", uz: "Qo‘y 10 dona" }, price: 110000 },
-          { label: { ru: "Говядина 8 шт", uz: "Mol 8 dona" }, price: 75000 },
-          { label: { ru: "Сыр и томаты 8 шт", uz: "Pishloq 8 dona" }, price: 80000 }
+          { label: { ru: "Баранина 10 шт", uz: "Qo‘y 10 dona" }, price: 110000, img: "assets/real/khinkali_lamb_board.webp" },
+          { label: { ru: "Говядина 8 шт", uz: "Mol 8 dona" }, price: 75000, img: "assets/real/khinkali_beef_board.webp" },
+          { label: { ru: "Сыр и томаты 8 шт", uz: "Pishloq 8 dona" }, price: 80000, img: "assets/real/khinkali_cheese_board.webp" }
         ]
       },
       {
         id: "dough",
-        img: "assets/dough.png",
+        img: "assets/real/dough_roll_board.webp",
         cookMin: 20,
-        script: { ru: "тесто и катлама", uz: "xamir va qatlama" },
+        script: { ru: "слоёное и катлама", uz: "qatlama va xamir" },
         title: { ru: "Тесто и катлама", uz: "Xamir va qatlama" },
-        desc: { ru: "Хрустящая катлама, слоёное тесто и готовые кружочки для мантов.", uz: "Qarsildoq qatlama, qatlama xamir va manti xamiri." },
-        cookFull: { ru: "Слоёное тесто разморозьте 15–20 минут и выпекайте при 195°C. Катламу обжаривайте на сковороде по 4–5 минут с каждой стороны до хруста.", uz: "Xamirni 15–20 daqiqa eritib 195°C da pishiring. Qatlamani tovada har ikki tomonini 4–5 daqiqa qizartiring." },
-        ing: { ru: "Пшеничная мука высшего сорта, сливочное масло, вода, соль (в ассорти катламы — репчатый лук).", uz: "Oliy navli un, sariyog‘, suv, tuz (assortida piyoz bilan)." },
+        desc: {
+          ru: "Хрустящая катлама с зеленью и классическая, слоёный рулет 1 кг и нарезанное тесто в вакууме.",
+          uz: "Ko‘katli va klassik qarsildoq qatlama, 1 kg qatlama o‘rama va vakuumdagi kesilgan xamirlar."
+        },
+        cookFull: {
+          ru: "Катламу слегка разморозьте и обжаривайте на сковороде по 4–5 минут с каждой стороны до золотистого хруста. Слоёное тесто (рулет и нарезанное) разморозьте 15–20 минут и выпекайте самсу, пироги или слойки при 195°C.",
+          uz: "Qatlamani ozgina eritib, tovada har ikki tomonini 4–5 daqiqa qizartiring. Qatlama xamirni 15–20 daqiqa eritib 195°C da pishiring."
+        },
+        ing: {
+          ru: "Пшеничная мука высшего сорта, натуральное сливочное масло, очищенная вода и соль (в ассорти катламы — свежая зелень и классика). Герметичная вакуумная упаковка сохраняет свежесть каждого слоя.",
+          uz: "Oliy navli un, tabiiy sariyog‘, toza suv va tuz (assorti qatlamada ko‘katli va klassik). Germetik vakuum qadoqda."
+        },
+        gallery: [
+          { src: "assets/real/dough_roll_board.webp", label: { ru: "Рулет на доске", uz: "O‘rama taxtada" } },
+          { src: "assets/real/dough_roll_pack.webp", label: { ru: "Рулет в вакууме", uz: "Vakuum o‘rama" } },
+          { src: "assets/real/dough_cut25_pack.webp", label: { ru: "Нарезанное 25 шт", uz: "Kesilgan 25 dona" } },
+          { src: "assets/real/katlama_6_pack.webp", label: { ru: "Катлама 6 шт", uz: "Qatlama 6 dona" } },
+          { src: "assets/real/katlama_2_pack.webp", label: { ru: "С зеленью 2 шт", uz: "Ko‘katli 2 dona" } },
+          { src: "assets/real/katlama_2_classic.webp", label: { ru: "Классика 2 шт", uz: "Klassik 2 dona" } }
+        ],
         variants: [
-          { label: { ru: "Катлама 2 шт", uz: "Qatlama 2 dona" }, price: 30000 },
-          { label: { ru: "Катлама ассорти 6 шт", uz: "Qatlama 6 dona" }, price: 90000 },
-          { label: { ru: "Рулет 1 кг", uz: "O‘rama 1 kg" }, price: 55000 },
-          { label: { ru: "Нарезанное 9 шт", uz: "Kesilgan 9 dona" }, price: 24000 },
-          { label: { ru: "Нарезанное 25 шт", uz: "Kesilgan 25 dona" }, price: 65000 },
-          { label: { ru: "Раскатанное 20 шт", uz: "Yoyilgan 20 dona" }, price: 70000 },
-          { label: { ru: "Для мантов 20 шт", uz: "Manti xamiri 20 dona" }, price: 15000 }
+          { label: { ru: "Катлама 2 шт", uz: "Qatlama 2 dona" }, price: 30000, img: "assets/real/katlama_2_pack.webp" },
+          { label: { ru: "Катлама ассорти 6 шт", uz: "Qatlama 6 dona" }, price: 90000, img: "assets/real/katlama_6_pack.webp" },
+          { label: { ru: "Рулет 1 кг", uz: "O‘rama 1 kg" }, price: 55000, img: "assets/real/dough_roll_board.webp" },
+          { label: { ru: "Нарезанное 9 шт", uz: "Kesilgan 9 dona" }, price: 24000, img: "assets/real/dough_cut25_pack.webp" },
+          { label: { ru: "Нарезанное 25 шт", uz: "Kesilgan 25 dona" }, price: 65000, img: "assets/real/dough_cut25_pack.webp" },
+          { label: { ru: "Раскатанное 20 шт", uz: "Yoyilgan 20 dona" }, price: 70000, img: "assets/real/dough_roll_pack.webp" },
+          { label: { ru: "Для мантов 20 шт", uz: "Manti xamiri 20 dona" }, price: 15000, img: "assets/real/dough_cut25_pack.webp" }
         ]
       },
       {
         id: "samsa",
-        img: "assets/samsa.png",
+        img: "assets/real/samsa_beef_board.webp",
         cookMin: 25,
         script: { ru: "хрустящие слои", uz: "qarsildoq somsa" },
         title: { ru: "Самсы", uz: "Somsa" },
-        desc: { ru: "Слоёное тесто с говядиной, бараниной, курицей с сыром или тыквой.", uz: "Mol, qo‘y go‘shti, tovuq-pishloq yoki qovoqli qatlama somsa." },
-        cookFull: { ru: "Не размораживая выложите самсу на противень, смажьте желтком и выпекайте 22–25 минут при 190°C до золотистой корочки.", uz: "Eritmasdan listga tering, tuxum sarig‘i surtib 190°C da 22–25 daqiqa pishiring." },
-        ing: { ru: "Слоёное тесто, сочная начинка на выбор (говядина / баранина / куриное филе и сыр / свежая тыква), лук и специи.", uz: "Qatlama xamir, mol/qo‘y go‘shti, tovuq va pishloq yoki yangi qovoq, piyoz, ziravorlar." },
+        desc: {
+          ru: "Четыре фирменные формы из слоёного теста: говядина, баранина с косичкой, курица с сыром и тыква.",
+          uz: "Qatlama xamirdan to‘rt xil shakl: mol go‘shti, qo‘y go‘shti, tovuq-pishloq va qovoqli somsa."
+        },
+        cookFull: {
+          ru: "Не размораживая выложите самсу на пергамент, смажьте желтком, по желанию посыпьте кунжутом и выпекайте 22–25 минут при 190°C до румяной хрустящей корочки.",
+          uz: "Eritmasdan pergamentli listga tering, tuxum sarig‘i va kunjut surtib 190°C da 22–25 daqiqa qizarguncha pishiring."
+        },
+        ing: {
+          ru: "Воздушное домашнее слоёное тесто на сливочном масле. На выбор: рубленая говядина (8 шт) · сочная баранина (6 шт) · нежная курица с сыром (8 шт) · свежая сладкая тыква (6 шт), лук и зира. Упакованы в крафт-лотки.",
+          uz: "Sariyog‘li uy qatlama xamiri. Tanlov: mol go‘shti (8 dona), qo‘y go‘shti (6 dona), tovuq-pishloq (8 dona) yoki yangi qovoq (6 dona), piyoz va zira. Kraft lotoklarda."
+        },
+        gallery: [
+          { src: "assets/real/samsa_beef_board.webp", label: { ru: "Говядина 8 шт", uz: "Mol 8 dona" } },
+          { src: "assets/real/samsa_beef_pack.webp", label: { ru: "Лоток говядина", uz: "Lotok mol" } },
+          { src: "assets/real/samsa_lamb_board.webp", label: { ru: "Баранина 6 шт", uz: "Qo‘y 6 dona" } },
+          { src: "assets/real/samsa_lamb_pack.webp", label: { ru: "Лоток баранина", uz: "Lotok qo‘y" } },
+          { src: "assets/real/samsa_chicken_board.webp", label: { ru: "Курица и сыр", uz: "Tovuq-pishloq" } },
+          { src: "assets/real/samsa_chicken_pack.webp", label: { ru: "Лоток курица", uz: "Lotok tovuq" } },
+          { src: "assets/real/samsa_pumpkin_board.webp", label: { ru: "Тыква 6 шт", uz: "Qovoq 6 dona" } }
+        ],
         variants: [
-          { label: { ru: "Говядина 8 шт", uz: "Mol 8 dona" }, price: 72000 },
-          { label: { ru: "Баранина 6 шт", uz: "Qo‘y 6 dona" }, price: 60000 },
-          { label: { ru: "Курица и сыр 8 шт", uz: "Tovuq-pishloq 8 dona" }, price: 64000 },
-          { label: { ru: "Тыква 6 шт", uz: "Qovoq 6 dona" }, price: 42000 }
+          { label: { ru: "Говядина 8 шт", uz: "Mol 8 dona" }, price: 72000, img: "assets/real/samsa_beef_board.webp" },
+          { label: { ru: "Баранина 6 шт", uz: "Qo‘y 6 dona" }, price: 60000, img: "assets/real/samsa_lamb_board.webp" },
+          { label: { ru: "Курица и сыр 8 шт", uz: "Tovuq-pishloq 8 dona" }, price: 64000, img: "assets/real/samsa_chicken_board.webp" },
+          { label: { ru: "Тыква 6 шт", uz: "Qovoq 6 dona" }, price: 42000, img: "assets/real/samsa_pumpkin_board.webp" }
         ]
       },
       {
-        id: "kids",
-        img: "assets/pelmeni.png",
-        cookMin: 15,
+        id: "kids_pelmeni",
+        category: "kids",
+        img: "assets/real/kids_pelmeni_board.webp",
+        cookMin: 7,
         script: { ru: "на овощных соках", uz: "tabiiy sabzavotli" },
-        title: { ru: "Kids Menu", uz: "Kids Menu" },
-        desc: { ru: "Цветные пельмени, куриные фрикадельки и мантышки — без красителей!", uz: "Rangli pelmen, frikadelka va mantishkalar — bo‘yoqlarsiz!" },
-        cookFull: { ru: "Цветные пельмени варите 6–7 мин, фрикадельки — 12–15 мин в бульоне, мантышки — 22–25 мин на пару.", uz: "Pelmenlar 6–7 daq, frikadelkalar 12–15 daq, mantishkalar bug‘da 22–25 daq pishiriladi." },
-        ing: { ru: "Натуральные овощные соки шпината, свёклы, тыквы и паприки, нежная говядина или куриное филе, картофель.", uz: "Ismaloq, lavlagi, qovoq va paprika sharbati, mol yoki tovuq go‘shti." },
+        title: { ru: "Цветные пельмени", uz: "Rangli pelmenlar" },
+        desc: {
+          ru: "Радужные мини-пельмени с нежной говядиной на натуральных соках овощей — без красителей!",
+          uz: "Tabiiy sabzavot sharbatidagi yumshoq mol go‘shtli rangli pelmenlar — bo‘yoqlarsiz!"
+        },
+        cookFull: {
+          ru: "Опустите замороженные пельмени в кипящую слегка подсоленную воду или лёгкий бульон и варите 6–7 минут после всплытия. Подавайте со сливочным маслом или сметаной.",
+          uz: "Muzlatilgan pelmenlarni qaynayotgan suv yoki yengil sho‘rvaga solib suzib chiqqach 6–7 daqiqa pishiring. Sariyog‘ yoki smetana bilan torting."
+        },
+        ing: {
+          ru: "Пшеничное тесто на натуральных соках шпината, свёклы, моркови и куркумы, нежная говядина без острых специй. Упаковка — крафт-чаша или эко-лоток 400 и 800 г.",
+          uz: "Ismaloq, lavlagi, sabzi va kurkuma sharbati qo‘shilgan xamir, yumshoq mol go‘shti, achchiq ziravorlarsiz. 400 va 800 g qadoqlarda."
+        },
+        gallery: [
+          { src: "assets/real/kids_pelmeni_board.webp", label: { ru: "На доске", uz: "Taxtada" } },
+          { src: "assets/real/kids_pelmeni_bowl.webp", label: { ru: "Крафт-чаша", uz: "Kraft idishda" } },
+          { src: "assets/real/kids_pelmeni_tray.webp", label: { ru: "Эко-лоток", uz: "Eko-lotok" } }
+        ],
         variants: [
-          { label: { ru: "Пельмени 400г", uz: "Pelmen 400g" }, price: 84000 },
-          { label: { ru: "Пельмени 800г", uz: "Pelmen 800g" }, price: 168000 },
-          { label: { ru: "Фрикадельки 400г", uz: "Frikadelka 400g" }, price: 50000 },
-          { label: { ru: "Мантышки 400г", uz: "Mantishka 400g" }, price: 60000 },
-          { label: { ru: "Мантышки 800г", uz: "Mantishka 800g" }, price: 120000 }
+          { label: { ru: "400г", uz: "400g" }, price: 84000, img: "assets/real/kids_pelmeni_board.webp" },
+          { label: { ru: "800г", uz: "800g" }, price: 168000, img: "assets/real/kids_pelmeni_tray.webp" }
+        ]
+      },
+      {
+        id: "kids_meatballs",
+        category: "kids",
+        img: "assets/real/kids_meatballs_board.webp",
+        cookMin: 15,
+        script: { ru: "для супа и второго", uz: "sho‘rva va taomga" },
+        title: { ru: "Цветные фрикадельки", uz: "Rangli frikadelkalar" },
+        desc: {
+          ru: "Нежные цветные фрикадельки ручной лепки в яркой овощной панировке — удобно в любой суп!",
+          uz: "Tabiiy sabzavotli yorqin rangdagi yumshoq frikadelkalar — har qanday sho‘rva uchun qulay!"
+        },
+        cookFull: {
+          ru: "Опустите фрикадельки в кипящий овощной или куриный бульон и варите 12–15 минут до полной готовности. Можно также слегка потушить в сливочном соусе.",
+          uz: "Frikadelkalarni qaynayotgan sabzavot yoki tovuq sho‘rvasiga solib 12–15 daqiqa pishiring. Qaymoqli sousda dimlab ham tayyorlash mumkin."
+        },
+        ing: {
+          ru: "Отборное куриное филе и говядина без острых специй, натуральные овощные соки шпината, свёклы, тыквы и моркови. Крафт-лоток 400 г.",
+          uz: "Saralangan tovuq filesi va mol go‘shti, achchiq ziravorlarsiz, ismaloq, lavlagi, qovoq va sabzi sharbati. 400 g kraft lotok."
+        },
+        gallery: [
+          { src: "assets/real/kids_meatballs_board.webp", label: { ru: "На доске", uz: "Taxtada" } },
+          { src: "assets/real/kids_meatballs_pack.webp", label: { ru: "В лотке", uz: "Lotokda" } }
+        ],
+        variants: [
+          { label: { ru: "400г", uz: "400g" }, price: 50000, img: "assets/real/kids_meatballs_board.webp" }
+        ]
+      },
+      {
+        id: "kids_manti",
+        category: "kids",
+        img: "assets/real/kids_manti_board.webp",
+        cookMin: 25,
+        script: { ru: "маленькие на пару", uz: "kichik bug‘da manti" },
+        title: { ru: "Цветные мантышки", uz: "Rangli mantishkalar" },
+        desc: {
+          ru: "Миниатюрные разноцветные мантышки на пару — мягкая начинка, тонкое тесто на соках овощей.",
+          uz: "Bug‘da pishadigan kichkina rangli mantishkalar — yumshoq qiymali, tabiiy sabzavot xamirida."
+        },
+        cookFull: {
+          ru: "Смажьте ярусы мантышницы или пароварки маслом и готовьте замороженные мантышки на пару 22–25 минут. Подавайте со сливочным маслом или нежной сметаной.",
+          uz: "Mantiqasqon patnisini yog‘lab muzlatilgan mantishkalarni 22–25 daqiqa bug‘da pishiring. Sariyog‘ yoki smetana bilan torting."
+        },
+        ing: {
+          ru: "Тонкое тесто на соках шпината, свёклы, тыквы и куркумы, нежная говядина без острого перца. Упаковка — эко-лоток 400 и 800 г.",
+          uz: "Ismaloq, lavlagi, qovoq va kurkuma sharbatli yupqa xamir, yumshoq mol go‘shti, achchiqsiz. 400 va 800 g eko-lotok."
+        },
+        gallery: [
+          { src: "assets/real/kids_manti_board.webp", label: { ru: "На доске", uz: "Taxtada" } },
+          { src: "assets/real/kids_manti_pack.webp", label: { ru: "Эко-лоток", uz: "Eko-lotok" } }
+        ],
+        variants: [
+          { label: { ru: "400г", uz: "400g" }, price: 60000, img: "assets/real/kids_manti_board.webp" },
+          { label: { ru: "800г", uz: "800g" }, price: 120000, img: "assets/real/kids_manti_pack.webp" }
         ]
       },
       {
         id: "manti",
-        img: "assets/manti.png",
+        img: "assets/real/manti_beef_board.webp",
         cookMin: 35,
-        script: { ru: "манты и долма", uz: "manti va dolma" },
+        script: { ru: "на пару и в листьях", uz: "bug‘da va tok bargida" },
         title: { ru: "Манты и долма", uz: "Manti va dolma" },
-        desc: { ru: "Сочные манты на пару (10 шт) и долма в виноградных листьях (500 гр.).", uz: "Bug‘da manti (10 dona) va tok bargli dolma (500 gr.)." },
-        cookFull: { ru: "Манты готовьте на смазанных маслом ярусах мантышницы 30–35 минут. Долму тушите в кастрюле под тарелкой на слабом огне 25–30 минут.", uz: "Mantilarni mantiqasqonda 30–35 daqiqa, dolmani qozonda 25–30 daqiqa dimlab pishiring." },
-        ing: { ru: "Манты: тонкое тесто, говядина / баранина / свежая тыква, лук, перец. Долма: виноградные листья, баранина, рис, зелень.", uz: "Manti: yupqa xamir, mol/qo‘y go‘shti yoki qovoq. Dolma: tok bargi, qo‘y go‘shti, guruch." },
+        desc: {
+          ru: "Сочные манты ручной лепки (говядина, баранина, тыква) и нежная долма в виноградных листьях 500 г.",
+          uz: "Bug‘da shirali mantilar (mol, qo‘y go‘shti, qovoq) va tok bargidagi dolma 500 g."
+        },
+        cookFull: {
+          ru: "Смажьте ярусы мантышницы маслом, выложите замороженные манты и готовьте на пару 30–35 минут. Долму плотно сложите в кастрюлю, залейте водой по уровень листьев, прижмите тарелкой и тушите на слабом огне 25–30 минут.",
+          uz: "Mantiqasqon patnisini yog‘lab mantilarni 30–35 daqiqa bug‘da pishiring. Dolmani qozonga zich terib, likopcha bostirib past olovda 25–30 daqiqa dimlang."
+        },
+        ing: {
+          ru: "Манты: тонкое пшеничное тесто, рубленая говядина / сочная баранина / свежая сладкая тыква, лук, зира и перец. Долма: нежные виноградные листья, ароматная баранина, рис и свежая зелень. Упакованы в крафт-лотки с крышкой.",
+          uz: "Manti: yupqa xamir, mol/qo‘y go‘shti yoki shirin qovoq, piyoz va zira. Dolma: yumshoq tok bargi, qo‘y go‘shti, guruch va ko‘katlar. Qopqoqli kraft lotokda."
+        },
+        gallery: [
+          { src: "assets/real/manti_beef_board.webp", label: { ru: "Говядина на доске", uz: "Mol taxtada" } },
+          { src: "assets/real/manti_beef_pack.webp", label: { ru: "Лоток говядина", uz: "Lotok mol" } },
+          { src: "assets/real/manti_lamb_board.webp", label: { ru: "Баранина на доске", uz: "Qo‘y taxtada" } },
+          { src: "assets/real/manti_lamb_pack.webp", label: { ru: "Лоток баранина", uz: "Lotok qo‘y" } },
+          { src: "assets/real/manti_pumpkin_pack.webp", label: { ru: "С тыквой", uz: "Qovoqli" } },
+          { src: "assets/real/dolma_pack.webp", label: { ru: "Долма 500г", uz: "Dolma 500g" } },
+          { src: "assets/real/dolma_closed.webp", label: { ru: "Долма с крышкой", uz: "Dolma qopqoqli" } }
+        ],
         variants: [
-          { label: { ru: "Говядина 10 шт", uz: "Mol 10 dona" }, price: 70000 },
-          { label: { ru: "Баранина 10 шт", uz: "Qo‘y 10 dona" }, price: 90000 },
-          { label: { ru: "Тыква 10 шт", uz: "Qovoq 10 dona" }, price: 42000 },
-          { label: { ru: "Долма 500г", uz: "Dolma 500g" }, price: 128000 }
+          { label: { ru: "Говядина 10 шт", uz: "Mol 10 dona" }, price: 70000, img: "assets/real/manti_beef_board.webp" },
+          { label: { ru: "Баранина 10 шт", uz: "Qo‘y 10 dona" }, price: 90000, img: "assets/real/manti_lamb_board.webp" },
+          { label: { ru: "Тыква 10 шт", uz: "Qovoq 10 dona" }, price: 42000, img: "assets/real/manti_pumpkin_pack.webp" },
+          { label: { ru: "Долма 500г", uz: "Dolma 500g" }, price: 128000, img: "assets/real/dolma_pack.webp" }
         ]
       }
     ];
 
     const state = {
       lang: "ru",
+      menuTab: "main", // "main" | "kids"
+      searchOpen: false,
       maxMinutes: 0,
       dialMinutes: 0,
       search: "",
@@ -2453,6 +2879,11 @@
 
     function getVarPrice(p, vIdx) {
       return p.variants[vIdx || 0].price;
+    }
+
+    function getActiveProductImg(p, vIdx) {
+      const v = p && p.variants ? p.variants[vIdx || 0] : null;
+      return (v && v.img) || (p && p.img) || "";
     }
 
     function setTimerMinutes(min, silent = false) {
@@ -2713,14 +3144,20 @@
       `;
     }
 
+    function isKidsProduct(p) {
+      return p && (p.category === "kids" || String(p.id || "").startsWith("kids"));
+    }
+
     function getFilteredProducts() {
       const q = state.search.trim().toLowerCase();
       const filtered = PRODUCTS.filter(p => {
+        // When user types a query, search across BOTH Основное and Kids so nothing is missed!
+        const catOk = !!q || (state.menuTab === "kids" ? isKidsProduct(p) : !isKidsProduct(p));
         const timeOk = state.maxMinutes === 0 || p.cookMin <= state.maxMinutes;
         const varText = p.variants.map(v => `${v.label.ru} ${v.label.uz}`).join(" ");
         const text = `${p.title.ru} ${p.title.uz} ${p.desc.ru} ${p.desc.uz} ${p.script.ru} ${varText}`.toLowerCase();
         const searchOk = !q || text.includes(q);
-        return timeOk && searchOk;
+        return catOk && timeOk && searchOk;
       });
       return state.maxMinutes > 0 ? filtered.sort((a, b) => a.cookMin - b.cookMin) : filtered;
     }
@@ -2729,11 +3166,23 @@
       const t = I18N[state.lang];
       const items = getFilteredProducts();
       const list = document.getElementById("ribbonList");
+      const hasQuery = !!state.search.trim();
 
-      document.getElementById("fsScript").textContent =
-        state.maxMinutes === 0 ? t.allSummary : t.filteredSummary(state.maxMinutes);
-      document.getElementById("fsMeta").textContent =
-        `${items.length} ${t.dishesWord(items.length)}`;
+      let summaryTxt = t.allSummary;
+      if (hasQuery) {
+        summaryTxt = state.maxMinutes === 0 ? t.searchSummary : `${t.searchSummary} · ≤${state.maxMinutes} ${t.minShort}`;
+      } else if (state.menuTab === "kids") {
+        summaryTxt = state.maxMinutes === 0 ? t.kidsSummary : t.filteredKidsSummary(state.maxMinutes);
+      } else {
+        summaryTxt = state.maxMinutes === 0 ? t.allSummary : t.filteredSummary(state.maxMinutes);
+      }
+      document.getElementById("fsScript").textContent = summaryTxt;
+      document.getElementById("fsMeta").textContent = `${items.length} ${t.dishesWord(items.length)}`;
+      const kidsBar = document.getElementById("kidsNoteBar");
+      if (kidsBar) {
+        kidsBar.textContent = t.kidsNote;
+        kidsBar.classList.toggle("show", state.menuTab === "kids" && !hasQuery);
+      }
 
       if (!items.length) {
         list.innerHTML = `
@@ -2750,6 +3199,7 @@
         const align = idx % 2 === 0 ? "align-left" : "align-right";
         const vIdx = state.selectedVar[p.id] || 0;
         const total = getVarPrice(p, vIdx);
+        const activeImg = getActiveProductImg(p, vIdx);
         const key = `${p.id}:${vIdx}`;
         const qty = state.cart[key] || 0;
         // Show up to 3 quick pills on the card; all variants inside the detail sheet!
@@ -2761,7 +3211,7 @@
             <div class="dish-media">
               <div class="dish-ring"></div>
               <span class="time-stamp">${p.cookMin} ${t.minShort}</span>
-              <img class="dish-photo" src="${escapeAttr(p.img)}" alt="${escapeAttr(p.title[state.lang])}" onclick="openDetail('${escapeAttr(p.id)}')" />
+              <img class="dish-photo" loading="lazy" decoding="async" src="${escapeAttr(activeImg)}" alt="${escapeAttr(p.title[state.lang])}" onclick="openDetail('${escapeAttr(p.id)}')" />
               ${qty > 0 ? `
                 <div class="dish-qty-inline">
                   <button class="dqi-btn" onclick="changeQty('${escapeAttr(key)}', -1)">−</button>
@@ -2861,16 +3311,55 @@
     }
 
     /* === MOSS & OLIVE LAYERED POSTER DETAIL SHEET === */
-    function openDetail(pid) {
+    function switchDetailGalleryImg(src, btnEl) {
+      const img = document.getElementById("detailPosterImg");
+      if (!img) return;
+      playTick(980);
+      img.classList.add("swapping");
+      setTimeout(() => {
+        img.src = src;
+        img.classList.remove("swapping");
+      }, 90);
+      const wrap = btnEl && btnEl.parentElement;
+      if (wrap) {
+        wrap.querySelectorAll(".pg-thumb").forEach(el => el.classList.remove("active"));
+        btnEl.classList.add("active");
+      }
+    }
+
+    function openDetail(pid, keepScroll) {
       const p = PRODUCTS.find(x => x.id === pid);
       if (!p || !p.variants || !p.variants.length) return;
       const t = I18N[state.lang];
       const vIdx = Math.min(state.selectedVar[pid] || 0, p.variants.length - 1);
       const v = p.variants[vIdx];
       const total = v.price;
+      const activeImg = getActiveProductImg(p, vIdx);
+      const gallery = Array.isArray(p.gallery) && p.gallery.length > 1 ? p.gallery : [];
 
       const sheet = document.getElementById("detailSheet");
-      sheet.scrollTop = 0;
+      if (!keepScroll) sheet.scrollTop = 0;
+
+      const galleryHtml = gallery.length ? `
+        <div class="poster-gallery-wrap">
+          <div class="poster-gallery-lbl">
+            <span>${t.galleryHeader}</span>
+            <span>${gallery.length} ${t.photosWord(gallery.length)}</span>
+          </div>
+          <div class="poster-gallery">
+            ${gallery.map((g, gi) => {
+              const isAct = g.src === activeImg || (gi === 0 && !gallery.some(x => x.src === activeImg));
+              const lbl = (g.label && (g.label[state.lang] || g.label.ru)) || "";
+              return `
+                <button type="button" class="pg-thumb ${isAct ? "active" : ""}" onclick="switchDetailGalleryImg('${escapeAttr(g.src)}', this)">
+                  <img loading="lazy" decoding="async" src="${escapeAttr(g.src)}" alt="${escapeAttr(lbl)}" />
+                  <span>${escHtml(lbl)}</span>
+                </button>
+              `;
+            }).join("")}
+          </div>
+        </div>
+      ` : "";
 
       document.getElementById("detailContent").innerHTML = `
         <div class="poster-stage">
@@ -2893,7 +3382,7 @@
 
           <!-- Bigger cut-out dish breaking RIGHT OVER both moss/olive shapes -->
           <div class="poster-dish-wrap">
-            <img class="poster-dish-img" src="${escapeAttr(p.img)}" alt="${escapeAttr(p.title[state.lang])}" />
+            <img class="poster-dish-img" id="detailPosterImg" src="${escapeAttr(activeImg)}" alt="${escapeAttr(p.title[state.lang])}" />
           </div>
 
           <!-- Bottom counter-slanted organic trapezoid in FRESH OLIVE/SALATOVY holding PRICE -->
@@ -2914,10 +3403,12 @@
           </div>
         </div>
 
+        ${galleryHtml}
+
         <div class="poster-actions">
           <div class="poster-variants">
             ${p.variants.map((vr, i) => `
-              <button class="pv-chip ${i === vIdx ? 'active' : ''}" onclick="pickVariant('${escapeAttr(p.id)}', ${i}); openDetail('${escapeAttr(p.id)}');">${escHtml(vr.label[state.lang])} · ${fmt(vr.price)}</button>
+              <button class="pv-chip ${i === vIdx ? 'active' : ''}" onclick="pickVariant('${escapeAttr(p.id)}', ${i}); openDetail('${escapeAttr(p.id)}', true);">${escHtml(vr.label[state.lang])} · ${fmt(vr.price)}</button>
             `).join("")}
           </div>
           <button class="sheet-cta" onclick="addToCart('${escapeAttr(p.id)}'); closeSheets();">${t.addToCart} · ${fmt(total)} UZS</button>
@@ -2983,10 +3474,11 @@
         }
         const qty = state.cart[k];
         const line = v.price * qty;
+        const rowImg = getActiveProductImg(p, Number(vi));
         grand += line;
         return `
           <div class="cart-row">
-            <img class="cart-thumb" src="${escapeAttr(p.img)}" alt="" />
+            <img class="cart-thumb" src="${escapeAttr(rowImg)}" alt="" />
             <div class="cart-info">
               <div class="cart-name">${escHtml(p.title[state.lang])}</div>
               <div class="cart-sub">${escHtml(v.label[state.lang])} · ${fmt(v.price)} UZS</div>
@@ -3143,9 +3635,74 @@
       window._tt = setTimeout(() => el.classList.remove("show"), 1800);
     }
 
+    function setMenuTab(tab) {
+      if (tab !== "main" && tab !== "kids") return;
+      if (state.menuTab === tab && !state.searchOpen) return;
+      state.menuTab = tab;
+      playTick(tab === "kids" ? 1080 : 860);
+      updateMenuSegUI();
+      // Auto-reset timer smoothly to ALL when switching into Kids (so no dish appears hidden)
+      if (tab === "kids" && (state.maxMinutes !== 0 || state.dialMinutes !== 0)) {
+        setTimerMinutes(0, true);
+      } else {
+        renderDishes();
+      }
+    }
+
+    function updateMenuSegUI() {
+      const sw = document.getElementById("menuSegSwitch");
+      const bMain = document.getElementById("segMainBtn");
+      const bKids = document.getElementById("segKidsBtn");
+      const t = I18N[state.lang];
+      if (sw) sw.classList.toggle("is-kids", state.menuTab === "kids");
+      if (bMain) {
+        bMain.textContent = t.segMain;
+        bMain.classList.toggle("active", state.menuTab === "main");
+        bMain.setAttribute("aria-pressed", String(state.menuTab === "main"));
+      }
+      if (bKids) {
+        bKids.textContent = t.segKids;
+        bKids.classList.toggle("active", state.menuTab === "kids");
+        bKids.setAttribute("aria-pressed", String(state.menuTab === "kids"));
+      }
+    }
+
+    function openSearchBar() {
+      if (state.searchOpen) {
+        document.getElementById("searchInput")?.focus();
+        return;
+      }
+      state.searchOpen = true;
+      document.getElementById("overlapLeft")?.classList.add("search-open");
+      document.getElementById("searchBlock")?.classList.add("open");
+      playTick(960);
+      setTimeout(() => document.getElementById("searchInput")?.focus(), 120);
+    }
+
+    function closeSearchBar(clearText = false) {
+      if (clearText) {
+        state.search = "";
+        const inp = document.getElementById("searchInput");
+        if (inp) inp.value = "";
+      }
+      state.searchOpen = false;
+      document.getElementById("searchInput")?.blur();
+      document.getElementById("overlapLeft")?.classList.remove("search-open");
+      document.getElementById("searchBlock")?.classList.remove("open");
+      renderDishes();
+    }
+
+    function handleSearchDismiss() {
+      if (state.search.trim()) {
+        clearSearch();
+        document.getElementById("searchInput")?.focus();
+      } else {
+        closeSearchBar(false);
+      }
+    }
+
     function onSearch(val) {
       state.search = val;
-      document.getElementById("searchClear").classList.toggle("show", !!val.trim());
       renderDishes();
     }
 
@@ -3157,7 +3714,7 @@
     function resetFilters() {
       state.search = "";
       document.getElementById("searchInput").value = "";
-      document.getElementById("searchClear").classList.remove("show");
+      closeSearchBar(false);
       setTimerMinutes(0);
     }
 
@@ -3176,6 +3733,7 @@
       document.getElementById("hintRight").textContent = t.hintRight;
       document.getElementById("pfScript").textContent = t.footerScript;
       document.getElementById("pfSmall").textContent = t.footerSmall;
+      updateMenuSegUI();
       updateTimerUI();
       renderCartCounters();
       renderDishes();
@@ -3209,17 +3767,19 @@
     const APP_ENV = "prod";
     const API_BASE_DEFAULT = "https://di-pasta-bot.onrender.com";
     const ROOT_STORAGE_ADMINS = "di_pasta_prod_preview_admins";
-    const ROOT_STORAGE_MENU = "di_pasta_prod_custom_menu";
+    const ROOT_STORAGE_MENU = "di_pasta_prod_custom_menu_v3";
 
     const BASE_PRODUCTS_SNAPSHOT = JSON.parse(JSON.stringify(PRODUCTS));
     const ASSET_OPTIONS = [
-      "assets/vareniki.png",
-      "assets/pelmeni.png",
-      "assets/khinkali.png",
-      "assets/manty.png",
-      "assets/samsa.png",
-      "assets/testo.png",
-      "assets/logo.png"
+      "assets/real/vareniki_board.webp",
+      "assets/real/chuchvara_board.webp",
+      "assets/real/khinkali_lamb_board.webp",
+      "assets/real/khinkali_cheese_board.webp",
+      "assets/real/dough_roll_board.webp",
+      "assets/real/samsa_beef_board.webp",
+      "assets/real/kids_pelmeni_board.webp",
+      "assets/real/manti_beef_board.webp",
+      "assets/real/dolma_pack.webp"
     ];
 
     function getApiBase() {
@@ -3246,11 +3806,16 @@
     }
 
     async function syncMenuFromServer() {
+      if (APP_ENV === "dev") return;
       try {
         const res = await fetch(getApiBase() + "/api/menu");
         if (!res.ok) return;
         const data = await res.json();
         if (data && data.ok && Array.isArray(data.products) && data.products.length) {
+          const isV3Menu = data.products.some(p =>
+            p && (p.schemaV === 3 || p.category === "kids" || (Array.isArray(p.gallery) && p.gallery.length > 0) || String(p.img || "").includes("assets/real/"))
+          );
+          if (!isV3Menu) return;
           PRODUCTS.length = 0;
           data.products.forEach(p => PRODUCTS.push(p));
           try { localStorage.setItem(ROOT_STORAGE_MENU, JSON.stringify(PRODUCTS)); } catch (e) {}
@@ -3265,19 +3830,19 @@
       try {
         localStorage.setItem(ROOT_STORAGE_MENU, JSON.stringify(PRODUCTS));
       } catch (e) {
-        showToast("Локальный кэш переполнен — сохраняю в Firebase");
+        showToast("Локальный кэш переполнен");
       }
       renderCartCounters();
       renderDishes();
       renderSideNav();
       renderAdminView();
 
-      if (rootState.canManage) {
+      if (APP_ENV !== "dev" && rootState.canManage) {
         try {
           const res = await fetch(getApiBase() + "/api/admin/menu", {
             method: "POST",
             headers: getAuthHeaders({ "Content-Type": "application/json" }),
-            body: JSON.stringify({ products: PRODUCTS })
+            body: JSON.stringify({ products: PRODUCTS.map(p => Object.assign({ schemaV: 3 }, p)) })
           });
           if (res.ok) {
             const data = await res.json();
@@ -3302,7 +3867,7 @@
       renderSideNav();
       renderAdminView();
 
-      if (rootState.canManage) {
+      if (APP_ENV !== "dev" && rootState.canManage) {
         try {
           await fetch(getApiBase() + "/api/admin/menu", {
             method: "POST",
@@ -4051,8 +4616,10 @@
       const ing = c.ing.trim() || desc;
       const cookFull = c.cookFull.trim() || `Готовить ${cookMin} минут до готовности.`;
 
+      const prevProd = (c.mode === "edit" && PRODUCTS[c.editIdx]) ? PRODUCTS[c.editIdx] : null;
       const productObj = {
-        id: c.mode === "edit" && PRODUCTS[c.editIdx] ? PRODUCTS[c.editIdx].id : ("custom_" + Date.now()),
+        id: prevProd ? prevProd.id : ("custom_" + Date.now()),
+        ...(prevProd && prevProd.category ? { category: prevProd.category } : {}),
         img: c.img,
         cookMin,
         script: { ru: script, uz: script },
@@ -4060,7 +4627,15 @@
         desc: { ru: desc, uz: desc },
         cookFull: { ru: cookFull, uz: cookFull },
         ing: { ru: ing, uz: ing },
-        variants: cleanVars.map(v => ({ label: { ru: v.label, uz: v.label }, price: v.price }))
+        gallery: prevProd && Array.isArray(prevProd.gallery) ? prevProd.gallery : undefined,
+        variants: cleanVars.map((v, i) => {
+          const oldV = prevProd && prevProd.variants && prevProd.variants[i];
+          return {
+            label: { ru: v.label, uz: v.label },
+            price: v.price,
+            ...(oldV && oldV.img ? { img: oldV.img } : {})
+          };
+        })
       };
 
       if (c.mode === "edit" && PRODUCTS[c.editIdx]) {
