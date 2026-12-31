@@ -2715,17 +2715,16 @@
           uz: "Muzlatilgan pelmenlarni qaynayotgan suv yoki yengil sho‘rvaga solib suzib chiqqach 6–7 daqiqa pishiring. Sariyog‘ yoki smetana bilan torting."
         },
         ing: {
-          ru: "Пшеничное тесто на натуральных соках шпината, свёклы, моркови и куркумы, нежная говядина без острых специй. Упаковка — крафт-чаша или эко-лоток 400 и 800 г.",
-          uz: "Ismaloq, lavlagi, sabzi va kurkuma sharbati qo‘shilgan xamir, yumshoq mol go‘shti, achchiq ziravorlarsiz. 400 va 800 g qadoqlarda."
+          ru: "Пшеничное тесто на натуральных соках шпината, свёклы, моркови и куркумы, нежная говядина без острых специй. Упаковка — плотные крафт-чаши по 400 и 800 г.",
+          uz: "Ismaloq, lavlagi, sabzi va kurkuma sharbati qo‘shilgan xamir, yumshoq mol go‘shti, achchiq ziravorlarsiz. 400 va 800 g kraft idishlarda."
         },
         gallery: [
           { src: "assets/real/kids_pelmeni_board.webp", label: { ru: "На доске", uz: "Taxtada" } },
-          { src: "assets/real/kids_pelmeni_bowl.webp", label: { ru: "Крафт-чаша", uz: "Kraft idishda" } },
-          { src: "assets/real/kids_pelmeni_tray.webp", label: { ru: "Эко-лоток", uz: "Eko-lotok" } }
+          { src: "assets/real/kids_pelmeni_bowl.webp", label: { ru: "Крафт-чаша", uz: "Kraft idishda" } }
         ],
         variants: [
           { label: { ru: "400г", uz: "400g" }, price: 84000, img: "assets/real/kids_pelmeni_board.webp" },
-          { label: { ru: "800г", uz: "800g" }, price: 168000, img: "assets/real/kids_pelmeni_tray.webp" }
+          { label: { ru: "800г", uz: "800g" }, price: 168000, img: "assets/real/kids_pelmeni_bowl.webp" }
         ]
       },
       {
@@ -2776,7 +2775,8 @@
         },
         gallery: [
           { src: "assets/real/kids_manti_board.webp", label: { ru: "На доске", uz: "Taxtada" } },
-          { src: "assets/real/kids_manti_pack.webp", label: { ru: "Эко-лоток", uz: "Eko-lotok" } }
+          { src: "assets/real/kids_manti_pack.webp", label: { ru: "Эко-лоток", uz: "Eko-lotok" } },
+          { src: "assets/real/kids_pelmeni_tray.webp", label: { ru: "В лотке (вид 2)", uz: "Lotokda (2)" } }
         ],
         variants: [
           { label: { ru: "400г", uz: "400g" }, price: 60000, img: "assets/real/kids_manti_board.webp" },
@@ -3767,7 +3767,7 @@
     const APP_ENV = "prod";
     const API_BASE_DEFAULT = "https://di-pasta-bot.onrender.com";
     const ROOT_STORAGE_ADMINS = "di_pasta_prod_preview_admins";
-    const ROOT_STORAGE_MENU = "di_pasta_prod_custom_menu_v3";
+    const ROOT_STORAGE_MENU = "di_pasta_prod_custom_menu_v4";
 
     const BASE_PRODUCTS_SNAPSHOT = JSON.parse(JSON.stringify(PRODUCTS));
     const ASSET_OPTIONS = [
@@ -3916,13 +3916,14 @@
       }
     }
 
-    async function initAccessControl() {
+    async function initAccessControl(attempt = 0) {
       const isLocalFile =
         location.protocol === "file:" ||
         location.hostname === "localhost" ||
         location.hostname === "127.0.0.1";
 
-      if (inTelegram && tg && tg.initData) {
+      const hasInitData = !!(tg && tg.initData && String(tg.initData).length > 0);
+      if (hasInitData) {
         try {
           const res = await fetch(getApiBase() + "/api/me", {
             headers: getAuthHeaders()
@@ -3937,9 +3938,20 @@
             rootState.myRole = "user";
             rootState.canManage = false;
           }
+          applyAccessUi();
+          renderSideNav();
+          return;
         } catch (err) {
           rootState.myRole = "user";
           rootState.canManage = false;
+          applyAccessUi();
+          renderSideNav();
+          // Retry briefly in case Render free-tier is waking up from sleep
+          if (attempt < 3) {
+            const delays = [3500, 8000, 15000];
+            setTimeout(() => initAccessControl(attempt + 1), delays[attempt]);
+          }
+          return;
         }
       } else if (isLocalFile) {
         rootState.myRole = "root";
