@@ -1441,6 +1441,187 @@
       flex-shrink: 0;
     }
 
+    /* Min/Max inputs inside Stock panel + Deficit & Top Sellers screens */
+    .stock-var-block {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding: 8px 9px;
+      border-radius: 12px;
+      background: var(--ivory);
+      border: 1px solid rgba(44, 41, 32, 0.1);
+    }
+    .stock-var-block.is-oos {
+      background: rgba(178, 68, 30, 0.06);
+      border-color: rgba(178, 68, 30, 0.24);
+    }
+    .stock-var-block.is-low {
+      background: rgba(217, 119, 6, 0.07);
+      border-color: rgba(217, 119, 6, 0.28);
+    }
+    .stock-var-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .stock-minmax-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 6px;
+      border-top: 1px dashed rgba(44, 41, 32, 0.1);
+      font-size: 10.5px;
+      font-weight: 700;
+      color: rgba(44, 41, 32, 0.6);
+    }
+    .stock-mm-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .stock-mm-inp {
+      width: 44px;
+      height: 22px;
+      border-radius: 7px;
+      border: 1px solid rgba(44, 41, 32, 0.16);
+      background: #FFFDF8;
+      text-align: center;
+      font-family: var(--font-ui);
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--ink);
+      outline: none;
+    }
+    .def-banner {
+      background: #FDF3EE;
+      border: 1px solid rgba(178, 68, 30, 0.24);
+      border-radius: 18px;
+      padding: 13px 14px;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .def-banner.ok {
+      background: #F4F7EB;
+      border-color: rgba(79, 106, 41, 0.24);
+    }
+    .def-card {
+      background: #FFFDF8;
+      border: 1px solid rgba(178, 68, 30, 0.22);
+      border-radius: 18px;
+      padding: 12px;
+      margin-bottom: 10px;
+      box-shadow: 0 4px 14px rgba(28, 32, 18, 0.04);
+    }
+    .def-card-top {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 9px;
+    }
+    .def-need-pill {
+      font-family: var(--font-display);
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 99px;
+      background: rgba(178, 68, 30, 0.12);
+      color: var(--tomato);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .def-bar-bg {
+      width: 100%;
+      height: 5px;
+      border-radius: 99px;
+      background: rgba(44, 41, 32, 0.09);
+      overflow: hidden;
+      margin-bottom: 10px;
+    }
+    .def-bar-fill {
+      height: 100%;
+      border-radius: 99px;
+      background: var(--tomato);
+    }
+    .def-actions {
+      display: flex;
+      gap: 7px;
+    }
+
+    /* Top Sellers Analytics Screen */
+    .top-sum-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .top-sum-box {
+      background: #F4F7EB;
+      border: 1px solid rgba(79, 106, 41, 0.22);
+      border-radius: 16px;
+      padding: 11px 13px;
+    }
+    .top-sum-val {
+      font-family: var(--font-display);
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--moss);
+      line-height: 1.1;
+    }
+    .top-sum-lbl {
+      font-size: 11px;
+      font-weight: 700;
+      color: rgba(44, 41, 32, 0.58);
+      margin-top: 3px;
+    }
+    .top-item-card {
+      background: #FFFDF8;
+      border: 1px solid rgba(44, 41, 32, 0.1);
+      border-radius: 16px;
+      padding: 11px 12px;
+      margin-bottom: 9px;
+      box-shadow: 0 4px 12px rgba(28, 32, 18, 0.04);
+    }
+    .top-item-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 7px;
+    }
+    .top-rank-badge {
+      width: 24px;
+      height: 24px;
+      border-radius: 8px;
+      background: rgba(44, 41, 32, 0.08);
+      color: var(--ink);
+      font-family: var(--font-display);
+      font-size: 12.5px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .top-rank-badge.r1 { background: var(--moss); color: #FFFDF8; }
+    .top-rank-badge.r2 { background: var(--olive); color: #FFFDF8; }
+    .top-rank-badge.r3 { background: rgba(178, 68, 30, 0.16); color: var(--tomato); }
+    .top-bar-bg {
+      width: 100%;
+      height: 5px;
+      border-radius: 99px;
+      background: rgba(44, 41, 32, 0.07);
+      overflow: hidden;
+    }
+    .top-bar-fill {
+      height: 100%;
+      border-radius: 99px;
+      background: linear-gradient(90deg, var(--moss), var(--olive));
+    }
+
     /* Customer Live Tracker Sheet (Light Minimalist) */
     .trk-preview-banner {
       display: inline-flex;
@@ -5286,6 +5467,8 @@
       check: `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>`,
       eye: `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>`,
       package: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><line x1="16.5" y1="9.4" x2="7.5" y2="4.21"/><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>`,
+      alert: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>`,
+      trend: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>`,
       repeat: `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>`,
       products: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>`,
       rbac: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>`,
@@ -5433,6 +5616,7 @@
       archiveQuery: "",
       archiveFilter: "all",
       productsFilter: "all",
+      topPeriod: "all",
       editingId: null,
       showNewForm: false,
       composer: null
@@ -5657,6 +5841,7 @@
       if (!list) return;
 
       const activeCount = rootState.orders.filter(o => ["new", "accepted", "ready"].includes(o.status)).length;
+      const deficitCount = typeof getDeficitItemsList === "function" ? getDeficitItemsList().length : 0;
       const staffCount = rootState.staff.length || 1;
       const isRoot = rootState.myRole === "root";
 
@@ -5666,6 +5851,8 @@
       const adminItems = [
         { id: "orders", label: "Заказы", icon: ICONS.orders, badge: activeCount > 0 ? String(activeCount) : "", bright: true },
         { id: "control", label: "Контроль заказов", icon: ICONS.checkSquare, badge: activeCount > 0 ? String(activeCount) : "", bright: true },
+        { id: "deficit", label: "Дефицит (Цех)", icon: ICONS.alert, badge: deficitCount > 0 ? String(deficitCount) : "", bright: deficitCount > 0 },
+        { id: "top", label: "Топ продаж", icon: ICONS.trend, badge: "", bright: false },
         { id: "products", label: "Товары", icon: ICONS.products, badge: String(PRODUCTS.length), bright: false },
         ...(isRoot ? [
           { id: "rbac", label: "RBAC", icon: ICONS.rbac, badge: String(staffCount), bright: false }
@@ -6865,11 +7052,21 @@
     function getVariantStockInfo(pid, vi) {
       const map = loadStockMap();
       const entry = map[`${pid}:${vi}`];
-      if (!entry) return { available: true, qty: null, inStock: true };
+      if (!entry) return { available: true, qty: null, min: null, max: null, inStock: true, isDeficit: false, needQty: 0 };
       const available = entry.available !== false;
       const qty = (entry.qty === null || entry.qty === undefined || entry.qty === "") ? null : Math.max(0, Math.floor(Number(entry.qty) || 0));
+      const min = (entry.min === null || entry.min === undefined || entry.min === "") ? null : Math.max(0, Math.floor(Number(entry.min) || 0));
+      const max = (entry.max === null || entry.max === undefined || entry.max === "") ? null : Math.max(0, Math.floor(Number(entry.max) || 0));
       const inStock = available && (qty === null || qty > 0);
-      return { available, qty, inStock };
+      const isDeficit = !inStock || (min !== null && qty !== null && qty <= min);
+      let needQty = 0;
+      if (isDeficit) {
+        const curQty = qty === null ? 0 : qty;
+        if (max !== null && max > curQty) needQty = max - curQty;
+        else if (min !== null) needQty = Math.max(1, min * 2 - curQty);
+        else needQty = 5;
+      }
+      return { available, qty, min, max, inStock, isDeficit, needQty };
     }
 
     let _stockPushTimer = null;
@@ -6903,15 +7100,25 @@
       }, 350);
     }
 
-    function setVariantStock(pid, vi, available, qty) {
+    function setVariantStock(pid, vi, available, qty, minVal, maxVal) {
       const map = loadStockMap();
       const key = `${pid}:${vi}`;
+      const prev = map[key] || {};
       const normQty = (qty === null || qty === undefined || qty === "") ? null : Math.max(0, Math.floor(Number(qty) || 0));
+      const normMin = minVal === undefined
+        ? (prev.min !== undefined ? prev.min : null)
+        : ((minVal === null || minVal === "") ? null : Math.max(0, Math.floor(Number(minVal) || 0)));
+      const normMax = maxVal === undefined
+        ? (prev.max !== undefined ? prev.max : null)
+        : ((maxVal === null || maxVal === "") ? null : Math.max(0, Math.floor(Number(maxVal) || 0)));
       const normAvail = normQty === 0 ? false : !!available;
-      if (normAvail && normQty === null) {
+      if (normAvail && normQty === null && normMin === null && normMax === null) {
         delete map[key];
       } else {
-        map[key] = { available: normAvail, qty: normQty };
+        const nextEntry = { available: normAvail, qty: normQty };
+        if (normMin !== null) nextEntry.min = normMin;
+        if (normMax !== null) nextEntry.max = normMax;
+        map[key] = nextEntry;
       }
       saveStockMap(map);
       schedulePushStockToServer(map);
@@ -6925,7 +7132,49 @@
 
       renderCartCounters();
       renderDishes();
-      if (rootState.section === "products") renderAdminView();
+      renderSideNav();
+      if (rootState.section === "products" || rootState.section === "deficit") renderAdminView();
+    }
+
+    function onVariantMinMaxInput(pid, vi, field, raw) {
+      const cur = getVariantStockInfo(pid, vi);
+      const trimmed = String(raw || "").trim();
+      const val = trimmed === "" ? null : Math.max(0, Math.floor(Number(trimmed) || 0));
+      if (field === "min") setVariantStock(pid, vi, cur.available, cur.qty, val, cur.max);
+      else setVariantStock(pid, vi, cur.available, cur.qty, cur.min, val);
+    }
+
+    function getDeficitItemsList() {
+      const out = [];
+      PRODUCTS.forEach(p => {
+        (p.variants || []).forEach((vr, vi) => {
+          const st = getVariantStockInfo(p.id, vi);
+          if (st.isDeficit) {
+            out.push({
+              pid: p.id,
+              vi,
+              title: p.title.ru,
+              variant: vr.label.ru,
+              img: getActiveProductImg(p, vi),
+              st
+            });
+          }
+        });
+      });
+      out.sort((a, b) => (a.st.inStock === b.st.inStock ? (a.st.qty || 0) - (b.st.qty || 0) : (a.st.inStock ? 1 : -1)));
+      return out;
+    }
+
+    function restockVariant(pid, vi, mode) {
+      const cur = getVariantStockInfo(pid, vi);
+      const curQty = cur.qty === null ? 0 : cur.qty;
+      let targetQty = curQty + 5;
+      if (mode === "max") {
+        targetQty = cur.max !== null ? cur.max : (cur.min !== null ? Math.max(cur.min * 2, curQty + 5) : 10);
+      }
+      playTick(1120);
+      setVariantStock(pid, vi, true, targetQty, cur.min, cur.max);
+      showToast(`Пополнено: теперь ${targetQty} шт`);
     }
 
     function toggleVariantAvailable(pid, vi) {
@@ -6974,22 +7223,71 @@
       const rows = (p.variants || []).map((vr, vi) => {
         const st = getVariantStockInfo(p.id, vi);
         const inpVal = st.qty === null ? "" : String(st.qty);
+        const minVal = st.min === null ? "" : String(st.min);
+        const maxVal = st.max === null ? "" : String(st.max);
+        const blockCls = !st.inStock ? "is-oos" : (st.isDeficit ? "is-low" : "");
         return `
-          <div class="stock-var-row ${st.inStock ? "" : "is-oos"}">
-            <span class="stock-var-name">${escHtml(vr.label.ru)}</span>
-            <div class="stock-controls">
-              <button type="button" class="stock-toggle-btn ${st.inStock ? "" : "off"}" onclick="toggleVariantAvailable('${escapeAttr(p.id)}', ${vi})">${st.inStock ? "Есть" : "Нет"}</button>
-              <div class="stock-qty-wrap">
-                <button type="button" class="stock-qty-btn" onclick="stepVariantStockQty('${escapeAttr(p.id)}', ${vi}, -1)">−</button>
-                <input class="stock-qty-input" inputmode="numeric" placeholder="∞" value="${inpVal}" onchange="onVariantStockInput('${escapeAttr(p.id)}', ${vi}, this.value)" />
-                <button type="button" class="stock-qty-btn" onclick="stepVariantStockQty('${escapeAttr(p.id)}', ${vi}, 1)">+</button>
+          <div class="stock-var-block ${blockCls}">
+            <div class="stock-var-top">
+              <span class="stock-var-name">${escHtml(vr.label.ru)}</span>
+              <div class="stock-controls">
+                <button type="button" class="stock-toggle-btn ${st.inStock ? "" : "off"}" onclick="toggleVariantAvailable('${escapeAttr(p.id)}', ${vi})">${st.inStock ? "Есть" : "Нет"}</button>
+                <div class="stock-qty-wrap">
+                  <button type="button" class="stock-qty-btn" onclick="stepVariantStockQty('${escapeAttr(p.id)}', ${vi}, -1)">−</button>
+                  <input class="stock-qty-input" inputmode="numeric" placeholder="∞" value="${inpVal}" onchange="onVariantStockInput('${escapeAttr(p.id)}', ${vi}, this.value)" />
+                  <button type="button" class="stock-qty-btn" onclick="stepVariantStockQty('${escapeAttr(p.id)}', ${vi}, 1)">+</button>
+                </div>
+                <button type="button" class="stock-inf-btn" title="Без ограничения (много)" onclick="setVariantStock('${escapeAttr(p.id)}', ${vi}, true, null)">∞</button>
               </div>
-              <button type="button" class="stock-inf-btn" title="Без ограничения (много)" onclick="setVariantStock('${escapeAttr(p.id)}', ${vi}, true, null)">∞</button>
+            </div>
+            <div class="stock-minmax-row">
+              <span>Пороги для цеха:</span>
+              <div style="display:flex;gap:8px;align-items:center;">
+                <label class="stock-mm-group">Мин <input class="stock-mm-inp" inputmode="numeric" placeholder="—" value="${minVal}" onchange="onVariantMinMaxInput('${escapeAttr(p.id)}', ${vi}, 'min', this.value)" /></label>
+                <label class="stock-mm-group">Макс <input class="stock-mm-inp" inputmode="numeric" placeholder="—" value="${maxVal}" onchange="onVariantMinMaxInput('${escapeAttr(p.id)}', ${vi}, 'max', this.value)" /></label>
+              </div>
             </div>
           </div>
         `;
       }).join("");
       return `<div class="stock-panel">${rows}</div>`;
+    }
+
+    function computeTopSellers(period) {
+      ensureDevOrdersLoaded();
+      const now = Date.now();
+      const todayIso = new Date().toISOString().slice(0, 10);
+      const map = new Map();
+      let totalPacks = 0;
+      let totalRev = 0;
+
+      (rootState.orders || []).forEach(o => {
+        if (!o || o.status === "cancelled") return;
+        const created = String(o.created_at || "");
+        if (period === "today") {
+          if (!created.startsWith(todayIso)) return;
+        } else if (period === "7d") {
+          const ts = Date.parse(created.replace(" ", "T"));
+          if (!isNaN(ts) && (now - ts) > 7 * 86400 * 1000) return;
+        }
+        (o.items || []).forEach(it => {
+          const title = String(it.title || "Товар").trim();
+          const variant = String(it.variant || "").trim();
+          const key = `${title}|||${variant}`;
+          const qty = Math.max(1, Number(it.qty) || 1);
+          const rev = Number(it.subtotal) || (Number(it.price) || 0) * qty;
+          totalPacks += qty;
+          totalRev += rev;
+          const prev = map.get(key) || { id: it.id || "", title, variant, qty: 0, revenue: 0, ordersCount: 0 };
+          prev.qty += qty;
+          prev.revenue += rev;
+          prev.ordersCount += 1;
+          map.set(key, prev);
+        });
+      });
+
+      const list = Array.from(map.values()).sort((a, b) => (b.qty - a.qty) || (b.revenue - a.revenue));
+      return { list, totalPacks, totalRev };
     }
 
     function renderAdminView() {
@@ -7000,6 +7298,8 @@
       const titles = {
         orders: "Заказы",
         control: "Контроль заказов",
+        deficit: "Дефицит · Цех",
+        top: "Топ продаж",
         products: "Товары и меню",
         rbac: "RBAC · Доступ",
         archive: "Архив заказов"
@@ -7039,6 +7339,102 @@
             : `<div class="root-card"><div class="root-note">Нет активных заказов для сборки.</div></div>`
           }
         `;
+      } else if (rootState.section === "deficit") {
+        const defList = getDeficitItemsList();
+        const totalNeed = defList.reduce((acc, d) => acc + d.st.needQty, 0);
+        html += `
+          <div class="def-banner ${defList.length ? "" : "ok"}">
+            <div>
+              <div style="font-size:13.5px;font-weight:800;color:${defList.length ? "var(--tomato)" : "var(--moss)"};">
+                ${defList.length ? `Не хватает позиций: ${defList.length}` : "Всё в достатке!"}
+              </div>
+              <div style="font-size:11.5px;color:rgba(44,41,32,0.62);margin-top:2px;">
+                ${defList.length ? `Всего нужно налепить до нормы: ~${totalNeed} уп.` : "Задайте Мин / Макс в «Товары → Наличие», чтобы видеть дефицит."}
+              </div>
+            </div>
+            <button class="root-mini-btn ghost" onclick="navigateAdmin('products')">Товары</button>
+          </div>
+        `;
+        if (defList.length) {
+          defList.forEach(d => {
+            const curQty = d.st.qty === null ? 0 : d.st.qty;
+            const targetMax = d.st.max !== null ? d.st.max : (d.st.min !== null ? d.st.min * 2 : 10);
+            const pct = targetMax > 0 ? Math.min(100, Math.round((curQty / targetMax) * 100)) : 0;
+            const limTxt = d.st.min !== null ? `Осталось ${curQty} · Мин ${d.st.min}${d.st.max !== null ? ` · Макс ${d.st.max}` : ""}` : `Нет в наличии (${curQty} шт)`;
+            html += `
+              <div class="def-card">
+                <div class="def-card-top">
+                  <div class="adm-prod-thumb-wrap" style="width:44px;height:44px;">
+                    <img src="${escapeAttr(d.img)}" alt="" />
+                  </div>
+                  <div style="flex:1;min-width:0;">
+                    <div style="font-size:13.5px;font-weight:800;color:var(--ink);">${escHtml(d.title)}</div>
+                    <div style="font-size:11.5px;color:rgba(44,41,32,0.6);">${escHtml(d.variant)} · ${limTxt}</div>
+                  </div>
+                  <span class="def-need-pill">+${d.st.needQty} шт</span>
+                </div>
+                <div class="def-bar-bg"><div class="def-bar-fill" style="width:${pct}%"></div></div>
+                <div class="def-actions">
+                  <button type="button" class="kds-btn-ghost" style="flex:0 0 auto;" onclick="restockVariant('${escapeAttr(d.pid)}', ${d.vi}, 'plus5')">+5 шт</button>
+                  <button type="button" class="kds-btn-primary" onclick="restockVariant('${escapeAttr(d.pid)}', ${d.vi}, 'max')">${ICONS.check}<span>Пополнить до ${targetMax} шт</span></button>
+                </div>
+              </div>
+            `;
+          });
+        }
+      } else if (rootState.section === "top") {
+        const tp = rootState.topPeriod || "all";
+        const periods = [
+          { id: "all", label: "За всё время" },
+          { id: "7d", label: "За 7 дней" },
+          { id: "today", label: "Сегодня" }
+        ];
+        const { list, totalPacks, totalRev } = computeTopSellers(tp);
+        const maxQty = list.length ? list[0].qty : 1;
+
+        html += `
+          <div class="root-filter-row" style="margin-bottom:10px;">
+            ${periods.map(p => `<button class="root-filter-pill ${tp === p.id ? "active" : ""}" onclick="rootState.topPeriod='${p.id}';renderAdminView();">${p.label}</button>`).join("")}
+          </div>
+          <div class="top-sum-grid">
+            <div class="top-sum-box">
+              <div class="top-sum-val">${totalPacks} шт</div>
+              <div class="top-sum-lbl">Продано пачек</div>
+            </div>
+            <div class="top-sum-box">
+              <div class="top-sum-val">${fmt(totalRev)}</div>
+              <div class="top-sum-lbl">Выручка (сум)</div>
+            </div>
+          </div>
+        `;
+
+        if (!list.length) {
+          html += `<div class="root-card"><div class="root-note">За выбранный период продаж пока нет.</div></div>`;
+        } else {
+          list.forEach((it, idx) => {
+            const pct = Math.max(8, Math.round((it.qty / maxQty) * 100));
+            const prod = PRODUCTS.find(p => p.id === it.id || (p.title && p.title.ru === it.title));
+            const thumb = prod ? prod.img : "";
+            const rankCls = idx === 0 ? "r1" : (idx === 1 ? "r2" : (idx === 2 ? "r3" : ""));
+            html += `
+              <div class="top-item-card">
+                <div class="top-item-row">
+                  <span class="top-rank-badge ${rankCls}">${idx + 1}</span>
+                  ${thumb ? `<div class="adm-prod-thumb-wrap" style="width:40px;height:40px;"><img src="${escapeAttr(thumb)}" alt="" /></div>` : ""}
+                  <div style="flex:1;min-width:0;">
+                    <div style="font-size:13px;font-weight:800;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escHtml(it.title)}</div>
+                    <div style="font-size:11px;color:rgba(44,41,32,0.58);">${escHtml(it.variant || "—")} · ${fmt(it.revenue)} UZS</div>
+                  </div>
+                  <div style="text-align:right;flex-shrink:0;">
+                    <div style="font-family:var(--font-display);font-size:16px;font-weight:700;color:var(--moss);">×${it.qty}</div>
+                    <div style="font-size:10px;font-weight:700;color:rgba(44,41,32,0.48);">${it.ordersCount} зак.</div>
+                  </div>
+                </div>
+                <div class="top-bar-bg"><div class="top-bar-fill" style="width:${pct}%"></div></div>
+              </div>
+            `;
+          });
+        }
       } else if (rootState.section === "products") {
         if (rootState.composer) {
           const c = rootState.composer;
