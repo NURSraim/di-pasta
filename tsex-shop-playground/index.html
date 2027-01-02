@@ -1049,6 +1049,730 @@
       z-index: 60;
     }
     .backdrop.open { opacity: 1; pointer-events: auto; }
+    .backdrop.over-admin { z-index: 86; }
+    #trackerSheet { z-index: 88; }
+
+    /* =====================================================================
+       ORDER CONTROL (PER-ITEM CHECKLIST) & CUSTOMER LIVE TRACKER
+       ===================================================================== */
+    .tracker-mini-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 8px;
+      border-radius: 99px;
+      border: 1.5px solid var(--moss);
+      background: rgba(79, 106, 41, 0.1);
+      color: var(--moss);
+      font-family: var(--font-ui);
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+    .micro-controls .stamp-toggle { white-space: nowrap; flex-shrink: 0; }
+    .tracker-mini-pill:active { transform: scale(0.96); }
+    .tracker-pulse-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--olive);
+      box-shadow: 0 0 0 3px rgba(123, 147, 48, 0.24);
+      flex-shrink: 0;
+    }
+    .tracker-mini-pill.is-ready {
+      border-color: var(--tomato);
+      background: rgba(178, 68, 30, 0.1);
+      color: var(--tomato);
+    }
+    .tracker-mini-pill.is-ready .tracker-pulse-dot {
+      background: var(--tomato);
+      box-shadow: 0 0 0 3px rgba(178, 68, 30, 0.24);
+    }
+
+    .ctrl-card {
+      background: #FFFBF2;
+      border: 1.5px solid rgba(44, 41, 32, 0.14);
+      border-radius: 18px;
+      padding: 13px;
+      margin-bottom: 12px;
+      box-shadow: 0 4px 12px rgba(20, 24, 12, 0.05);
+    }
+    .ctrl-card.all-done {
+      border-color: rgba(79, 106, 41, 0.52);
+      background: #F9FBF3;
+    }
+    .ctrl-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .ctrl-progress-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--ink-soft);
+      margin-bottom: 5px;
+    }
+    .ctrl-progress-meta b { color: var(--moss); }
+    .ctrl-progress-bar {
+      width: 100%;
+      height: 7px;
+      border-radius: 99px;
+      background: rgba(44, 41, 32, 0.1);
+      overflow: hidden;
+      margin-bottom: 10px;
+    }
+    .ctrl-progress-fill {
+      height: 100%;
+      border-radius: 99px;
+      background: linear-gradient(90deg, var(--moss), var(--olive));
+      transition: width 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .ctrl-checklist {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 11px;
+    }
+    .ctrl-item-row {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 11px;
+      border-radius: 12px;
+      border: 1.5px solid rgba(44, 41, 32, 0.12);
+      background: var(--ivory);
+      color: var(--ink);
+      text-align: left;
+      cursor: pointer;
+      transition: background 0.16s ease, border-color 0.16s ease, transform 0.12s ease;
+    }
+    .ctrl-item-row:active { transform: scale(0.985); }
+    .ctrl-item-row.checked {
+      background: rgba(79, 106, 41, 0.1);
+      border-color: rgba(79, 106, 41, 0.42);
+    }
+    .ctrl-checkbox {
+      width: 22px;
+      height: 22px;
+      border-radius: 7px;
+      border: 2px solid rgba(44, 41, 32, 0.28);
+      background: #FFFBF2;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      flex-shrink: 0;
+      transition: background 0.16s ease, border-color 0.16s ease;
+    }
+    .ctrl-item-row.checked .ctrl-checkbox {
+      background: var(--moss);
+      border-color: var(--moss);
+    }
+    .ctrl-item-main {
+      flex: 1;
+      min-width: 0;
+    }
+    .ctrl-item-title {
+      font-size: 12.5px;
+      font-weight: 800;
+      line-height: 1.25;
+      color: var(--ink);
+    }
+    .ctrl-item-row.checked .ctrl-item-title {
+      text-decoration: line-through;
+      color: rgba(44, 41, 32, 0.56);
+    }
+    .ctrl-item-sub {
+      font-size: 11px;
+      color: rgba(44, 41, 32, 0.62);
+      margin-top: 1px;
+    }
+    .ctrl-item-qty {
+      font-family: var(--font-display);
+      font-size: 13px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 8px;
+      background: rgba(44, 41, 32, 0.08);
+      color: var(--ink);
+      flex-shrink: 0;
+    }
+    .ctrl-item-row.checked .ctrl-item-qty {
+      background: rgba(79, 106, 41, 0.16);
+      color: var(--moss);
+    }
+    .ctrl-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 8px;
+      border-top: 1px dashed rgba(44, 41, 32, 0.14);
+    }
+
+    /* Customer Live Tracker Sheet */
+    .trk-preview-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 7px 11px;
+      border-radius: 10px;
+      background: rgba(20, 23, 17, 0.07);
+      border: 1px solid rgba(44, 41, 32, 0.14);
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--ink-soft);
+      margin-bottom: 10px;
+    }
+    .trk-header-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .trk-order-num {
+      font-family: var(--font-display);
+      font-size: 22px;
+      letter-spacing: 0.03em;
+      color: var(--ink);
+    }
+    .trk-status-pill {
+      font-size: 11px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 99px;
+      background: rgba(79, 106, 41, 0.14);
+      color: var(--moss);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .trk-status-pill.ready {
+      background: rgba(178, 68, 30, 0.14);
+      color: var(--tomato);
+    }
+    .trk-stepper {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4px;
+      margin-bottom: 14px;
+      position: relative;
+    }
+    .trk-step {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 5px;
+      position: relative;
+    }
+    .trk-step-dot {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 2px solid rgba(44, 41, 32, 0.2);
+      background: #FFFBF2;
+      color: rgba(44, 41, 32, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 10.5px;
+      font-weight: 800;
+      z-index: 2;
+    }
+    .trk-step.done .trk-step-dot {
+      background: var(--moss);
+      border-color: var(--moss);
+      color: #fff;
+    }
+    .trk-step.active .trk-step-dot {
+      background: var(--olive);
+      border-color: var(--moss);
+      color: #fff;
+      box-shadow: 0 0 0 4px rgba(123, 147, 48, 0.22);
+    }
+    .trk-step-lbl {
+      font-size: 10px;
+      font-weight: 800;
+      color: rgba(44, 41, 32, 0.45);
+      line-height: 1.15;
+    }
+    .trk-step.done .trk-step-lbl,
+    .trk-step.active .trk-step-lbl {
+      color: var(--ink);
+    }
+    .trk-items-box {
+      background: #FFFBF2;
+      border: 1.5px solid rgba(44, 41, 32, 0.12);
+      border-radius: 16px;
+      padding: 11px 12px;
+      margin-bottom: 12px;
+    }
+    .trk-item-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 7px 0;
+      border-bottom: 1px dashed rgba(44, 41, 32, 0.11);
+    }
+    .trk-item-row:last-child { border-bottom: none; padding-bottom: 0; }
+    .trk-item-state {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 99px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .trk-item-state.packed {
+      background: rgba(79, 106, 41, 0.14);
+      color: var(--moss);
+    }
+    .trk-item-state.pending {
+      background: rgba(44, 41, 32, 0.08);
+      color: rgba(44, 41, 32, 0.6);
+    }
+    .trk-meta-box {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      font-size: 12px;
+      color: var(--ink-soft);
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: rgba(44, 41, 32, 0.05);
+      margin-bottom: 12px;
+    }
+
+    /* Kitchen Assembly Summary Sheet */
+    .kitchen-sum-card {
+      background: #141711;
+      color: #F6EFE2;
+      border-radius: 18px;
+      padding: 12px 14px;
+      margin-bottom: 12px;
+      border: 1.5px solid rgba(123, 147, 48, 0.45);
+    }
+    .kitchen-sum-head {
+      width: 100%;
+      background: none;
+      border: none;
+      color: inherit;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 0;
+      cursor: pointer;
+      text-align: left;
+    }
+    .kitchen-sum-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12.5px;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+    }
+    .kitchen-sum-badge {
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 99px;
+      background: rgba(123, 147, 48, 0.24);
+      color: #C5DB6E;
+      white-space: nowrap;
+    }
+    .kitchen-sum-list {
+      margin-top: 10px;
+      padding-top: 9px;
+      border-top: 1px solid rgba(246, 239, 226, 0.12);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .kitchen-sum-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12px;
+    }
+    .kitchen-sum-qty {
+      font-family: var(--font-display);
+      font-size: 13px;
+      font-weight: 700;
+      color: #C5DB6E;
+      background: rgba(123, 147, 48, 0.18);
+      padding: 2px 8px;
+      border-radius: 7px;
+      flex-shrink: 0;
+    }
+
+    /* Repeat Last Order & Cart Upsell Strip */
+    .repeat-order-box {
+      background: #FFFBF2;
+      border: 1.5px dashed rgba(79, 106, 41, 0.42);
+      border-radius: 16px;
+      padding: 12px 14px;
+      margin: 8px 0 14px;
+      text-align: left;
+    }
+    .repeat-order-btn {
+      width: 100%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: 1.5px solid var(--moss);
+      background: rgba(79, 106, 41, 0.1);
+      color: var(--moss);
+      font-family: var(--font-ui);
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 0.14s ease, background 0.14s ease;
+    }
+    .repeat-order-btn:active { transform: scale(0.98); }
+
+    .upsell-wrap {
+      margin: 14px -4px 6px;
+      padding: 12px 12px 10px;
+      border-radius: 20px;
+      background:
+        radial-gradient(circle at 12% 18%, rgba(123, 147, 48, 0.22), transparent 52%),
+        linear-gradient(155deg, #273218 0%, #1B2311 100%);
+      border: 1.5px solid rgba(79, 106, 41, 0.4);
+    }
+    .upsell-head {
+      font-family: var(--font-display);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #F6EFE2;
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .upsell-head-sub {
+      font-family: var(--font-ui);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      text-transform: none;
+      color: rgba(246, 239, 226, 0.6);
+    }
+    .upsell-strip {
+      display: flex;
+      gap: 12px;
+      overflow-x: auto;
+      padding: 14px 2px 4px;
+      scrollbar-width: none;
+    }
+    .upsell-strip::-webkit-scrollbar { display: none; }
+    .upsell-card {
+      position: relative;
+      flex: 0 0 186px;
+      padding-top: 22px;
+      display: flex;
+      flex-direction: column;
+      cursor: pointer;
+    }
+    .upsell-price-tag {
+      position: absolute;
+      top: 0;
+      left: 6px;
+      z-index: 3;
+      background: var(--tomato);
+      color: #FFFBF2;
+      font-family: var(--font-display);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      padding: 3px 9px;
+      border-radius: 7px;
+      transform: rotate(-4deg);
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.28);
+      white-space: nowrap;
+    }
+    .upsell-plate {
+      position: relative;
+      background: #F6EFE2;
+      border-radius: 14px;
+      padding: 14px 86px 10px 11px;
+      min-height: 62px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.22);
+    }
+    .upsell-name {
+      font-family: var(--font-display);
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      color: #2B2418;
+      line-height: 1.08;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .upsell-var-sub {
+      font-size: 10px;
+      font-weight: 700;
+      color: rgba(43, 36, 24, 0.58);
+      margin-top: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .upsell-media {
+      position: absolute;
+      right: -4px;
+      bottom: 4px;
+      width: 92px;
+      height: 86px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 4;
+      pointer-events: none;
+    }
+    .upsell-thumb {
+      width: 92px;
+      height: 86px;
+      object-fit: contain;
+      filter: drop-shadow(0 8px 10px rgba(15, 18, 10, 0.42));
+    }
+    .upsell-add-btn {
+      position: absolute;
+      right: 4px;
+      bottom: -4px;
+      z-index: 5;
+      width: 26px;
+      height: 26px;
+      border-radius: 99px;
+      border: 2px solid #F6EFE2;
+      background: var(--moss);
+      color: #FFFBF2;
+      font-size: 16px;
+      font-weight: 800;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+    }
+    .upsell-add-btn:active { transform: scale(0.9); }
+
+    /* Stock & Availability Controls (Admin + Storefront) */
+    .u-oval.is-oos,
+    .pv-chip.is-oos {
+      opacity: 0.45;
+      text-decoration: line-through;
+    }
+    .price-pill.is-oos {
+      background: rgba(44, 41, 32, 0.72);
+      border-color: rgba(246, 239, 226, 0.6);
+      cursor: not-allowed;
+      pointer-events: none;
+    }
+    .stock-hint-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 99px;
+      margin-top: 6px;
+      background: rgba(79, 106, 41, 0.12);
+      color: var(--moss);
+    }
+    .stock-hint-badge.low {
+      background: rgba(178, 68, 30, 0.12);
+      color: var(--tomato);
+    }
+    .stock-panel {
+      margin-top: 10px;
+      padding-top: 9px;
+      border-top: 1px dashed rgba(44, 41, 32, 0.14);
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .stock-var-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 7px 9px;
+      border-radius: 11px;
+      background: var(--ivory);
+      border: 1px solid rgba(44, 41, 32, 0.1);
+    }
+    .stock-var-row.is-oos {
+      background: rgba(178, 68, 30, 0.06);
+      border-color: rgba(178, 68, 30, 0.22);
+    }
+    .stock-var-name {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--ink);
+      min-width: 0;
+      flex: 1;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .stock-controls {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+    .stock-toggle-btn {
+      padding: 4px 8px;
+      border-radius: 8px;
+      border: 1.5px solid rgba(79, 106, 41, 0.45);
+      background: rgba(79, 106, 41, 0.14);
+      color: var(--moss);
+      font-size: 10.5px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .stock-toggle-btn.off {
+      border-color: rgba(178, 68, 30, 0.45);
+      background: rgba(178, 68, 30, 0.12);
+      color: var(--tomato);
+    }
+    .stock-qty-wrap {
+      display: inline-flex;
+      align-items: center;
+      border: 1.5px solid rgba(44, 41, 32, 0.16);
+      border-radius: 8px;
+      background: #FFFBF2;
+      overflow: hidden;
+    }
+    .stock-qty-btn {
+      width: 24px;
+      height: 24px;
+      border: none;
+      background: transparent;
+      color: var(--ink);
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .stock-qty-input {
+      width: 38px;
+      height: 24px;
+      border: none;
+      border-left: 1px solid rgba(44, 41, 32, 0.1);
+      border-right: 1px solid rgba(44, 41, 32, 0.1);
+      background: transparent;
+      text-align: center;
+      font-family: var(--font-ui);
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--ink);
+      outline: none;
+      padding: 0 2px;
+    }
+    .stock-inf-btn {
+      width: 24px;
+      height: 24px;
+      border-radius: 7px;
+      border: 1px solid rgba(44, 41, 32, 0.16);
+      background: #FFFBF2;
+      color: var(--ink-soft);
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Per-variant photo uploader inside Product Composer */
+    .composer-var-photo-btn {
+      position: relative;
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      border: 1.5px dashed rgba(44, 41, 32, 0.28);
+      background: #FFFBF2;
+      color: rgba(44, 41, 32, 0.55);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      overflow: hidden;
+      padding: 0;
+    }
+    .composer-var-photo-btn.has-img {
+      border-style: solid;
+      border-color: var(--moss);
+      background: rgba(79, 106, 41, 0.08);
+    }
+    .composer-var-photo-btn img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      padding: 2px;
+    }
+    .composer-var-photo-clear {
+      position: absolute;
+      top: -5px;
+      right: -5px;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      border: 1.5px solid #FFFBF2;
+      background: var(--tomato);
+      color: #fff;
+      font-size: 10px;
+      font-weight: 800;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      z-index: 2;
+      padding: 0;
+    }
+    .composer-var-photo-wrap {
+      position: relative;
+      width: 38px;
+      height: 38px;
+      flex-shrink: 0;
+    }
 
     .sheet {
       position: absolute;
@@ -1421,6 +2145,12 @@
       transition: transform 0.15s ease, background 0.15s ease;
     }
     .sheet-cta:active { transform: scale(0.97); }
+    .sheet-cta.is-loading,
+    .sheet-cta:disabled {
+      opacity: 0.65;
+      pointer-events: none;
+      cursor: wait;
+    }
 
     .cart-row {
       display: flex;
@@ -2186,7 +2916,7 @@
     }
     .composer-var-row {
       display: grid;
-      grid-template-columns: 1fr 112px 30px;
+      grid-template-columns: 38px minmax(0, 1fr) 92px 30px;
       gap: 6px;
       align-items: center;
       margin-bottom: 7px;
@@ -2265,6 +2995,7 @@
           </div>
         </div>
         <div class="micro-controls">
+          <button class="tracker-mini-pill" id="trackerMiniPill" style="display:none;" onclick="openCustomerTracker()"></button>
           <button class="stamp-toggle" id="btnLang" onclick="toggleLang()">RU / UZ</button>
         </div>
       </div>
@@ -2386,6 +3117,14 @@
       <div id="cartContent"></div>
     </div>
 
+    <div class="sheet" id="trackerSheet">
+      <div class="sheet-top-bar" data-drag-handle="trackerSheet" style="margin:-12px -20px 6px;">
+        <div class="sheet-handle"></div>
+        <button class="sheet-close-btn" onclick="closeSheets()" aria-label="Закрыть">×</button>
+      </div>
+      <div id="trackerContent"></div>
+    </div>
+
     <section class="admin-view" id="adminView" aria-label="Рабочая область управления">
       <div class="admin-topbar">
         <div class="admin-topbar-left">
@@ -2415,7 +3154,7 @@
           <img class="side-nav-logo" src="assets/logo.png" alt="DI PASTA" />
           <div>
             <div class="side-nav-brand-name">DI PASTA</div>
-            <div class="side-nav-brand-tag" id="sideNavRoleTag">Root</div>
+            <div class="side-nav-brand-tag" id="sideNavRoleTag">PROD · Root</div>
           </div>
         </div>
         <button class="side-nav-collapse" onclick="closeSideNav()" aria-label="Свернуть панель" title="Свернуть">
@@ -3077,6 +3816,7 @@
 
     initSheetDismiss("detailSheet");
     initSheetDismiss("cartSheet");
+    initSheetDismiss("trackerSheet");
 
     function drawRibbon() {
       const section = document.getElementById("ribbonSection");
@@ -3202,6 +3942,7 @@
         const activeImg = getActiveProductImg(p, vIdx);
         const key = `${p.id}:${vIdx}`;
         const qty = state.cart[key] || 0;
+        const stInfo = getVariantStockInfo(p.id, vIdx);
         // Show up to 3 quick pills on the card; all variants inside the detail sheet!
         const previewVars = p.variants.slice(0, 3);
         const hasMore = p.variants.length > 3;
@@ -3212,7 +3953,11 @@
               <div class="dish-ring"></div>
               <span class="time-stamp">${p.cookMin} ${t.minShort}</span>
               <img class="dish-photo" loading="lazy" decoding="async" src="${escapeAttr(activeImg)}" alt="${escapeAttr(p.title[state.lang])}" onclick="openDetail('${escapeAttr(p.id)}')" />
-              ${qty > 0 ? `
+              ${!stInfo.inStock ? `
+                <button class="price-pill is-oos" disabled>
+                  <span class="pp-num" style="font-size:12px;">Нет в наличии</span>
+                </button>
+              ` : (qty > 0 ? `
                 <div class="dish-qty-inline">
                   <button class="dqi-btn" onclick="changeQty('${escapeAttr(key)}', -1)">−</button>
                   <span class="dqi-val">${qty}</span>
@@ -3223,7 +3968,7 @@
                   <span class="pp-num">${fmt(total)}</span>
                   <span class="pp-plus">+</span>
                 </button>
-              `}
+              `)}
             </div>
 
             <div class="dish-copy">
@@ -3231,11 +3976,15 @@
               <h3 class="dish-title" onclick="openDetail('${escapeAttr(p.id)}')">${escHtml(p.title[state.lang])}</h3>
               <p class="dish-desc">${escHtml(p.desc[state.lang])}</p>
               <div class="unit-ovals">
-                ${previewVars.map((vr, i) => `
-                  <button class="u-oval ${i === vIdx ? 'active' : ''}" onclick="pickVariant('${escapeAttr(p.id)}', ${i})">${escHtml(vr.label[state.lang])}</button>
-                `).join("")}
+                ${previewVars.map((vr, i) => {
+                  const vs = getVariantStockInfo(p.id, i);
+                  return `<button class="u-oval ${i === vIdx ? 'active' : ''} ${vs.inStock ? '' : 'is-oos'}" onclick="pickVariant('${escapeAttr(p.id)}', ${i})">${escHtml(vr.label[state.lang])}</button>`;
+                }).join("")}
                 ${hasMore ? `<button class="u-oval" style="border-style:dashed;" onclick="openDetail('${escapeAttr(p.id)}')">+${p.variants.length - 3}</button>` : ""}
               </div>
+              ${stInfo.inStock && stInfo.qty !== null ? `
+                <div class="stock-hint-badge ${stInfo.qty <= 3 ? 'low' : ''}">В наличии: ${stInfo.qty} шт</div>
+              ` : (!stInfo.inStock ? `<div class="stock-hint-badge low">Закончилось</div>` : "")}
               <svg class="squiggle" viewBox="0 0 48 12" fill="none">
                 <path d="M2 7 Q10 1 18 7 T34 7 T46 5" stroke="${idx % 2 === 0 ? '#B2441E' : '#4F6A29'}" stroke-width="2" stroke-linecap="round"/>
               </svg>
@@ -3261,7 +4010,17 @@
     function addToCart(pid) {
       const vIdx = state.selectedVar[pid] || 0;
       const key = `${pid}:${vIdx}`;
-      state.cart[key] = (state.cart[key] || 0) + 1;
+      const stInfo = getVariantStockInfo(pid, vIdx);
+      if (!stInfo.inStock) {
+        showToast("Этой фасовки сейчас нет в наличии");
+        return;
+      }
+      const cur = state.cart[key] || 0;
+      if (stInfo.qty !== null && cur + 1 > stInfo.qty) {
+        showToast(`В наличии только ${stInfo.qty} шт`);
+        return;
+      }
+      state.cart[key] = cur + 1;
       playTick(1180);
       const sq = document.getElementById("cartSquare");
       sq.classList.remove("bump");
@@ -3273,6 +4032,19 @@
     }
 
     function changeQty(key, delta) {
+      if (delta > 0) {
+        const [pid, vi] = key.split(":");
+        const stInfo = getVariantStockInfo(pid, Number(vi));
+        if (!stInfo.inStock) {
+          showToast("Этой фасовки сейчас нет в наличии");
+          return;
+        }
+        const cur = state.cart[key] || 0;
+        if (stInfo.qty !== null && cur + delta > stInfo.qty) {
+          showToast(`В наличии только ${stInfo.qty} шт`);
+          return;
+        }
+      }
       state.cart[key] = (state.cart[key] || 0) + delta;
       if (state.cart[key] <= 0) delete state.cart[key];
       playTick(delta > 0 ? 1120 : 700);
@@ -3407,11 +4179,20 @@
 
         <div class="poster-actions">
           <div class="poster-variants">
-            ${p.variants.map((vr, i) => `
-              <button class="pv-chip ${i === vIdx ? 'active' : ''}" onclick="pickVariant('${escapeAttr(p.id)}', ${i}); openDetail('${escapeAttr(p.id)}', true);">${escHtml(vr.label[state.lang])} · ${fmt(vr.price)}</button>
-            `).join("")}
+            ${p.variants.map((vr, i) => {
+              const vs = getVariantStockInfo(p.id, i);
+              const qtySuffix = !vs.inStock ? " · нет" : (vs.qty !== null ? ` · ${vs.qty} шт` : "");
+              return `<button class="pv-chip ${i === vIdx ? 'active' : ''} ${vs.inStock ? '' : 'is-oos'}" onclick="pickVariant('${escapeAttr(p.id)}', ${i}); openDetail('${escapeAttr(p.id)}', true);">${escHtml(vr.label[state.lang])} · ${fmt(vr.price)}${qtySuffix}</button>`;
+            }).join("")}
           </div>
-          <button class="sheet-cta" onclick="addToCart('${escapeAttr(p.id)}'); closeSheets();">${t.addToCart} · ${fmt(total)} UZS</button>
+          ${(() => {
+            const curSt = getVariantStockInfo(p.id, vIdx);
+            if (!curSt.inStock) {
+              return `<button class="sheet-cta" disabled>Нет в наличии</button>`;
+            }
+            const remTxt = curSt.qty !== null ? ` (осталось ${curSt.qty})` : "";
+            return `<button class="sheet-cta" onclick="addToCart('${escapeAttr(p.id)}'); closeSheets();">${t.addToCart} · ${fmt(total)} UZS${remTxt}</button>`;
+          })()}
           <div class="scroll-cue">
             <span class="scroll-cue-line"></span>
             <span>↓ ${t.scrollHint}</span>
@@ -3450,15 +4231,136 @@
       renderCartSheet();
     }
 
+    const LAST_ORDER_STORAGE = "di_pasta_prod_last_order_v1";
+
+    function loadLastOrderEntries() {
+      try {
+        const arr = JSON.parse(localStorage.getItem(LAST_ORDER_STORAGE) || "[]");
+        return Array.isArray(arr) ? arr : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveLastOrderEntries(entries) {
+      try {
+        localStorage.setItem(LAST_ORDER_STORAGE, JSON.stringify(entries || []));
+      } catch (e) {}
+    }
+
+    function repeatLastOrder() {
+      const entries = loadLastOrderEntries();
+      if (!entries.length) {
+        showToast("Нет сохранённого прошлого заказа");
+        return;
+      }
+      let added = 0;
+      entries.forEach(e => {
+        const p = PRODUCTS.find(x => x.id === e.pid);
+        if (!p || !p.variants || !p.variants[e.vi]) return;
+        const key = `${p.id}:${e.vi}`;
+        state.cart[key] = (state.cart[key] || 0) + (Number(e.qty) || 1);
+        added++;
+      });
+      if (!added) {
+        showToast("Товары из прошлого заказа не найдены в меню");
+        return;
+      }
+      playTick(1080);
+      renderCartCounters();
+      renderDishes();
+      renderCartSheet();
+      showToast("Прошлый заказ добавлен в корзину");
+    }
+
+    function repeatOrderById(orderId) {
+      ensureDevOrdersLoaded();
+      const o = rootState.orders.find(x => x.id === orderId);
+      if (!o || !Array.isArray(o.items) || !o.items.length) return;
+      let added = 0;
+      o.items.forEach(it => {
+        const p = PRODUCTS.find(x => x.id === it.id || (x.title && x.title.ru === it.title));
+        if (!p || !p.variants || !p.variants.length) return;
+        let vi = p.variants.findIndex(v => v.label && v.label.ru === it.variant);
+        if (vi < 0) vi = 0;
+        const key = `${p.id}:${vi}`;
+        state.cart[key] = (state.cart[key] || 0) + (Number(it.qty) || 1);
+        added++;
+      });
+      if (!added) {
+        showToast("Не удалось повторить позиции заказа");
+        return;
+      }
+      playTick(1080);
+      renderCartCounters();
+      renderDishes();
+      openCart();
+      showToast(`Заказ #${String(o.id).padStart(4, "0")} добавлен в корзину`);
+    }
+
+    function addUpsellItem(pid, vi) {
+      const key = `${pid}:${vi}`;
+      state.cart[key] = (state.cart[key] || 0) + 1;
+      playTick(1020);
+      renderCartCounters();
+      renderDishes();
+      renderCartSheet();
+      showToast("Добавлено к заказу");
+    }
+
+    function renderCartUpsellHtml() {
+      const inCartPids = new Set(Object.keys(state.cart).map(k => k.split(":")[0]));
+      const candidates = PRODUCTS.filter(p => !inCartPids.has(p.id) && p.variants && p.variants.length && getVariantStockInfo(p.id, 0).inStock);
+      if (!candidates.length) return "";
+      const picks = candidates.slice(0, 3);
+      return `
+        <div class="upsell-wrap">
+          <div class="upsell-head">
+            <span>Часто берут к заказу</span>
+            <span class="upsell-head-sub">+ в 1 клик</span>
+          </div>
+          <div class="upsell-strip">
+            ${picks.map(p => {
+              const v = p.variants[0];
+              const thumb = getActiveProductImg(p, 0);
+              const shortPrice = v.price >= 1000 && v.price % 1000 === 0 ? `${v.price / 1000}к` : `${fmt(v.price)}`;
+              return `
+                <div class="upsell-card" onclick="addUpsellItem('${escapeAttr(p.id)}', 0)">
+                  <span class="upsell-price-tag">${shortPrice} сум</span>
+                  <div class="upsell-plate">
+                    <div class="upsell-name">${escHtml(p.title[state.lang])}</div>
+                    <div class="upsell-var-sub">${escHtml(v.label[state.lang])}</div>
+                  </div>
+                  <div class="upsell-media">
+                    <img class="upsell-thumb" src="${escapeAttr(thumb)}" alt="${escapeAttr(p.title[state.lang])}" />
+                  </div>
+                  <button type="button" class="upsell-add-btn" onclick="event.stopPropagation(); addUpsellItem('${escapeAttr(p.id)}', 0)" aria-label="Добавить">+</button>
+                </div>
+              `;
+            }).join("")}
+          </div>
+        </div>
+      `;
+    }
+
     function renderCartSheet() {
       const t = I18N[state.lang];
       const keys = Object.keys(state.cart);
       const box = document.getElementById("cartContent");
 
       if (!keys.length) {
+        const lastEntries = loadLastOrderEntries();
+        const lastPreview = lastEntries.map(e => `${e.title} (${e.variant}) ×${e.qty}`).join(", ");
         box.innerHTML = `
           <div class="sheet-title" style="margin-bottom:10px;">${t.cartTitle}</div>
-          <div style="text-align:center;padding:30px 10px;color:var(--ink-soft);font-size:14px;">${t.cartEmpty}</div>
+          <div style="text-align:center;padding:24px 10px 14px;color:var(--ink-soft);font-size:14px;">${t.cartEmpty}</div>
+          ${lastEntries.length ? `
+            <div class="repeat-order-box">
+              <div style="font-size:11px;font-weight:800;color:var(--ink-soft);text-transform:uppercase;letter-spacing:0.05em;margin-bottom:4px;">Ваш прошлый заказ</div>
+              <div style="font-size:12px;color:var(--ink);margin-bottom:10px;line-height:1.35;">${escHtml(lastPreview)}</div>
+              <button type="button" class="repeat-order-btn" onclick="repeatLastOrder()">${ICONS.repeat}<span>Повторить прошлый заказ</span></button>
+            </div>
+          ` : ""}
         `;
         return;
       }
@@ -3498,6 +4400,7 @@
       box.innerHTML = `
         <div class="sheet-title" style="margin-bottom:8px;">${t.cartTitle}</div>
         ${rows}
+        ${renderCartUpsellHtml()}
         <div style="display:flex;justify-content:space-between;align-items:baseline;margin-top:14px;">
           <span style="font-family:var(--font-display);font-size:15px;letter-spacing:0.06em;text-transform:uppercase;">${t.total}</span>
           <span style="font-family:var(--font-display);font-size:24px;color:var(--tomato);font-weight:700;">${fmt(grand)} UZS</span>
@@ -3515,11 +4418,27 @@
 
         <input class="input-field" id="orderPhone" type="tel" placeholder="${t.phonePh}" value="${state.phone.replace(/"/g, '&quot;')}" oninput="state.phone = this.value" />
         <input class="input-field" id="orderComment" placeholder="${t.commentPh}" value="${state.comment.replace(/"/g, '&quot;')}" oninput="state.comment = this.value" />
-        <button class="sheet-cta" style="margin-top:12px;" onclick="submitOrder()">${t.sendOrder}</button>
+        <button class="sheet-cta ${_submittingOrder ? "is-loading" : ""}" id="submitOrderBtn" style="margin-top:12px;" ${_submittingOrder ? "disabled" : ""} onclick="submitOrder()">${_submittingOrder ? (state.lang === "uz" ? "Yuborilmoqda..." : "Отправляем заказ...") : t.sendOrder}</button>
       `;
     }
 
+    let _submittingOrder = false;
+    let _pendingOrderReqId = "";
+
+    function setSubmitOrderBusy(busy) {
+      _submittingOrder = !!busy;
+      const btn = document.getElementById("submitOrderBtn");
+      if (!btn) return;
+      btn.disabled = _submittingOrder;
+      btn.classList.toggle("is-loading", _submittingOrder);
+      const t = I18N[state.lang];
+      btn.textContent = _submittingOrder
+        ? (state.lang === "uz" ? "Yuborilmoqda..." : "Отправляем заказ...")
+        : t.sendOrder;
+    }
+
     async function submitOrder() {
+      if (_submittingOrder) return;
       const t = I18N[state.lang];
       const phone = (state.phone || "").trim();
       const address = (state.address || "").trim();
@@ -3549,6 +4468,7 @@
         total += subtotal;
         items.push({
           id: p.id,
+          vi: Number(vi),
           title: p.title.ru,
           variant: v.label.ru,
           price: v.price,
@@ -3564,9 +4484,15 @@
         return;
       }
 
+      setSubmitOrderBusy(true);
+      if (!_pendingOrderReqId) {
+        _pendingOrderReqId = "ord_" + Date.now() + "_" + Math.random().toString(36).slice(2, 8);
+      }
+
       const payload = {
         type: "di_pasta_order",
         env: APP_ENV,
+        client_request_id: _pendingOrderReqId,
         items,
         total,
         fulfillment: state.fulfill,
@@ -3578,11 +4504,19 @@
 
       try {
         if (inTelegram && tg && tg.initData) {
-          const res = await fetch(getApiBase() + "/api/order", {
-            method: "POST",
-            headers: getAuthHeaders({ "Content-Type": "application/json" }),
-            body: JSON.stringify(payload)
-          });
+          const ctrl = typeof AbortController !== "undefined" ? new AbortController() : null;
+          const timer = ctrl ? setTimeout(() => ctrl.abort(), 15000) : null;
+          let res;
+          try {
+            res = await fetch(getApiBase() + "/api/order", {
+              method: "POST",
+              headers: getAuthHeaders({ "Content-Type": "application/json" }),
+              body: JSON.stringify(payload),
+              signal: ctrl ? ctrl.signal : undefined
+            });
+          } finally {
+            if (timer) clearTimeout(timer);
+          }
           const data = await res.json().catch(() => ({}));
           if (!res.ok || !data.ok) {
             showToast("Ошибка отправки заказа — попробуйте снова");
@@ -3601,12 +4535,63 @@
         }
       } catch (e) {
         if (inTelegram && tg && tg.initData) {
-          showToast("Ошибка отправки заказа — попробуйте снова");
+          showToast(e && e.name === "AbortError"
+            ? "Слабый интернет — попробуйте ещё раз"
+            : "Ошибка отправки заказа — попробуйте снова");
           return;
         }
+      } finally {
+        setSubmitOrderBusy(false);
       }
 
-      showToast(t.orderToast);
+      _pendingOrderReqId = "";
+
+      if (APP_ENV === "dev") {
+        // Deduct limited stock counts when order is placed
+        items.forEach(it => deductVariantStock(it.id, it.vi || 0, it.qty || 1));
+      }
+
+      saveLastOrderEntries(items.map(it => ({
+        pid: it.id,
+        vi: it.vi || 0,
+        qty: it.qty,
+        title: it.title,
+        variant: it.variant,
+        price: it.price
+      })));
+
+      if (APP_ENV === "dev") {
+        ensureDevOrdersLoaded();
+        const nextId = rootState.orders.reduce((mx, o) => Math.max(mx, Number(o.id) || 0), 12) + 1;
+        const nowStr = new Date().toISOString().replace("T", " ").slice(0, 19);
+        const newOrder = {
+          id: nextId,
+          env: "dev",
+          status: "new",
+          created_at: nowStr,
+          full_name: (tg && tg.initDataUnsafe && tg.initDataUnsafe.user && tg.initDataUnsafe.user.first_name) ? tg.initDataUnsafe.user.first_name : "Клиент DEV",
+          phone,
+          fulfillment: state.fulfill,
+          address: payload.address,
+          comment: payload.comment,
+          total,
+          updated_by: "",
+          items: items.map(it => ({
+            id: it.id,
+            title: it.title,
+            variant: it.variant,
+            qty: it.qty,
+            subtotal: it.subtotal
+          }))
+        };
+        rootState.orders.unshift(newOrder);
+        setActiveCustomerOrder(newOrder.id);
+        renderSideNav();
+        renderCustomerTrackerPill();
+        showToast(`Заказ #${String(newOrder.id).padStart(4, "0")} оформлен · статус сверху`);
+      } else {
+        showToast(t.orderToast);
+      }
       state.cart = {};
       renderCartCounters();
       renderDishes();
@@ -3615,12 +4600,15 @@
 
     function openSheet(id) {
       closeSheets();
-      document.getElementById("backdrop").classList.add("open");
+      const bd = document.getElementById("backdrop");
+      bd.classList.add("open");
+      bd.classList.toggle("over-admin", id === "trackerSheet");
       document.getElementById(id).classList.add("open");
     }
 
     function closeSheets() {
-      document.getElementById("backdrop").classList.remove("open");
+      const bd = document.getElementById("backdrop");
+      bd.classList.remove("open", "over-admin");
       document.querySelectorAll(".sheet").forEach(s => {
         s.classList.remove("open");
         s.style.transform = "";
@@ -3746,6 +4734,11 @@
     const ICONS = {
       home: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9.5L12 3l9 6.5V20a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9.5z"/><path d="M9 21V13h6v8"/></svg>`,
       orders: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><line x1="9" y1="12" x2="15" y2="12"/><line x1="9" y1="16" x2="13" y2="16"/></svg>`,
+      checkSquare: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>`,
+      check: `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>`,
+      eye: `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>`,
+      package: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><line x1="16.5" y1="9.4" x2="7.5" y2="4.21"/><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>`,
+      repeat: `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>`,
       products: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>`,
       rbac: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>`,
       archive: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 15"/></svg>`,
@@ -3806,6 +4799,7 @@
     }
 
     async function syncMenuFromServer() {
+      // In DEV demo, keep the local studio-photo catalog isolated from prod Firebase menu
       if (APP_ENV === "dev") return;
       try {
         const res = await fetch(getApiBase() + "/api/menu");
@@ -3907,7 +4901,7 @@
       const btn = document.getElementById("btnRoot");
       if (btn) btn.style.display = rootState.canManage ? "inline-flex" : "none";
       const tag = document.getElementById("sideNavRoleTag");
-      if (tag) tag.textContent = rootState.myRole === "root" ? "Root" : "Admin";
+      if (tag) tag.textContent = rootState.myRole === "root" ? "PROD · Root" : "PROD · Admin";
       if (!rootState.canManage) {
         closeSideNav();
         const view = document.getElementById("adminView");
@@ -3946,7 +4940,6 @@
           rootState.canManage = false;
           applyAccessUi();
           renderSideNav();
-          // Retry briefly in case Render free-tier is waking up from sleep
           if (attempt < 3) {
             const delays = [3500, 8000, 15000];
             setTimeout(() => initAccessControl(attempt + 1), delays[attempt]);
@@ -3996,9 +4989,13 @@
           phone: "+998 90 123 45 67",
           fulfillment: "delivery",
           address: "Юнусабад, 4 кв.",
-          total: 140000,
+          total: 298000,
           updated_by: "",
-          items: [{ title: "Пельмени", variant: "Чучвара бар. 800г", qty: 1, subtotal: 140000 }]
+          items: [
+            { title: "Пельмени", variant: "Чучвара бар. 800г", qty: 1, subtotal: 140000 },
+            { title: "Хинкали", variant: "Говядина 12 шт", qty: 1, subtotal: 96000 },
+            { title: "Самсы", variant: "Говядина 6 шт", qty: 1, subtotal: 62000 }
+          ]
         },
         {
           id: 11,
@@ -4119,6 +5116,7 @@
       ];
       const adminItems = [
         { id: "orders", label: "Заказы", icon: ICONS.orders, badge: activeCount > 0 ? String(activeCount) : "", bright: true },
+        { id: "control", label: "Контроль заказов", icon: ICONS.checkSquare, badge: activeCount > 0 ? String(activeCount) : "", bright: true },
         { id: "products", label: "Товары", icon: ICONS.products, badge: String(PRODUCTS.length), bright: false },
         ...(isRoot ? [
           { id: "rbac", label: "RBAC", icon: ICONS.rbac, badge: String(staffCount), bright: false }
@@ -4281,8 +5279,8 @@
           ing: (p.ing && p.ing.ru) || "",
           cookFull: (p.cookFull && p.cookFull.ru) || "",
           variants: (p.variants && p.variants.length)
-            ? p.variants.map(v => ({ label: (v.label && v.label.ru) || "400г", price: Number(v.price) || 0 }))
-            : [{ label: "400г", price: 50000 }]
+            ? p.variants.map(v => ({ label: (v.label && v.label.ru) || "400г", price: Number(v.price) || 0, img: v.img || "" }))
+            : [{ label: "400г", price: 50000, img: "" }]
         };
       } else {
         rootState.composer = {
@@ -4297,7 +5295,7 @@
           cookMin: 10,
           ing: "",
           cookFull: "",
-          variants: [{ label: "400г", price: 55000 }]
+          variants: [{ label: "400г", price: 55000, img: "" }]
         };
       }
       renderAdminView();
@@ -4380,9 +5378,73 @@
       updateComposerStageOnly();
     }
 
+    let _composerVarFileTargetIdx = -1;
+
+    function triggerComposerVarFile(vIdx) {
+      _composerVarFileTargetIdx = vIdx;
+      const inp = document.getElementById("composerVarFileInput");
+      if (inp) inp.click();
+    }
+
+    function clearComposerVarPhoto(vIdx) {
+      if (!rootState.composer || !rootState.composer.variants[vIdx]) return;
+      rootState.composer.variants[vIdx].img = "";
+      playTick(760);
+      renderAdminView();
+    }
+
+    function handleComposerVarImageFile(file) {
+      const targetIdx = _composerVarFileTargetIdx;
+      if (targetIdx < 0 || !rootState.composer || !rootState.composer.variants[targetIdx]) return;
+      if (!file || !file.type.startsWith("image/")) {
+        showToast("Выбери изображение (PNG / JPG / WEBP)");
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        const rawUrl = ev.target.result;
+        const img = new Image();
+        img.onload = () => {
+          const maxSide = 420;
+          let w = img.width;
+          let h = img.height;
+          if (w > maxSide || h > maxSide) {
+            const ratio = Math.min(maxSide / w, maxSide / h);
+            w = Math.round(w * ratio);
+            h = Math.round(h * ratio);
+          }
+          const canvas = document.createElement("canvas");
+          canvas.width = w;
+          canvas.height = h;
+          const ctx = canvas.getContext("2d");
+          ctx.clearRect(0, 0, w, h);
+          ctx.drawImage(img, 0, 0, w, h);
+          let dataUrl = "";
+          try { dataUrl = canvas.toDataURL("image/webp", 0.84); } catch (e) {}
+          if (!dataUrl || !dataUrl.startsWith("data:image/webp")) {
+            const isPng = file.type === "image/png" || file.type === "image/webp";
+            dataUrl = isPng ? canvas.toDataURL("image/png") : canvas.toDataURL("image/jpeg", 0.82);
+          }
+          if (rootState.composer && rootState.composer.variants[targetIdx]) {
+            rootState.composer.variants[targetIdx].img = dataUrl;
+            renderAdminView();
+            showToast("Фото прикреплено к фасовке");
+          }
+        };
+        img.onerror = () => {
+          if (rootState.composer && rootState.composer.variants[targetIdx]) {
+            rootState.composer.variants[targetIdx].img = rawUrl;
+            renderAdminView();
+          }
+        };
+        img.src = rawUrl;
+      };
+      reader.readAsDataURL(file);
+    }
+
     function composerAddVariant() {
       if (!rootState.composer) return;
-      rootState.composer.variants.push({ label: "800г", price: 110000 });
+      rootState.composer.variants.push({ label: "800г", price: 110000, img: "" });
       renderAdminView();
     }
 
@@ -4616,7 +5678,7 @@
         return;
       }
       const cleanVars = c.variants
-        .map(v => ({ label: (v.label || "").trim() || "400г", price: parseInt(v.price, 10) || 0 }))
+        .map(v => ({ label: (v.label || "").trim() || "400г", price: parseInt(v.price, 10) || 0, img: v.img || "" }))
         .filter(v => v.price > 0);
       if (!cleanVars.length) {
         showToast("Укажи хотя бы одну цену");
@@ -4640,12 +5702,11 @@
         cookFull: { ru: cookFull, uz: cookFull },
         ing: { ru: ing, uz: ing },
         gallery: prevProd && Array.isArray(prevProd.gallery) ? prevProd.gallery : undefined,
-        variants: cleanVars.map((v, i) => {
-          const oldV = prevProd && prevProd.variants && prevProd.variants[i];
+        variants: cleanVars.map((v) => {
           return {
             label: { ru: v.label, uz: v.label },
             price: v.price,
-            ...(oldV && oldV.img ? { img: oldV.img } : {})
+            ...(v.img ? { img: v.img } : {})
           };
         })
       };
@@ -4740,6 +5801,463 @@
       if (slot) slot.innerHTML = renderArchiveListHtml();
     }
 
+    const ORDER_CHECKS_STORAGE = "di_pasta_prod_order_checks_v1";
+    const ACTIVE_ORDER_STORAGE = "di_pasta_prod_my_order_v1";
+    let _trackerViewOrderId = null;
+    let _trackerPreviewMode = false;
+    let _kitchenSummaryOpen = true;
+
+    function toggleKitchenSummary() {
+      _kitchenSummaryOpen = !_kitchenSummaryOpen;
+      playTick(880);
+      renderAdminView();
+    }
+
+    function renderKitchenSummaryHtml(activeOrders) {
+      const pendingOrders = (activeOrders || []).filter(o => o.status === "new" || o.status === "accepted");
+      if (!pendingOrders.length) return "";
+      const totals = new Map();
+      let totalPacks = 0;
+      pendingOrders.forEach(o => {
+        (o.items || []).forEach((it, idx) => {
+          if (isOrderItemChecked(o.id, idx)) return;
+          const label = `${it.title}${it.variant ? " · " + it.variant : ""}`;
+          const qty = Number(it.qty) || 1;
+          totals.set(label, (totals.get(label) || 0) + qty);
+          totalPacks += qty;
+        });
+      });
+
+      const entries = Array.from(totals.entries());
+      return `
+        <div class="kitchen-sum-card">
+          <button type="button" class="kitchen-sum-head" onclick="toggleKitchenSummary()">
+            <span class="kitchen-sum-title">${ICONS.package}<span>Итого к сборке (цех)</span></span>
+            <span style="display:inline-flex;align-items:center;gap:6px;">
+              <span class="kitchen-sum-badge">${totalPacks > 0 ? `Осталось: ${totalPacks} уп.` : "Всё собрано"}</span>
+              <span style="opacity:0.7;display:inline-flex;">${_kitchenSummaryOpen ? ICONS.up : ICONS.down}</span>
+            </span>
+          </button>
+          ${_kitchenSummaryOpen ? `
+            <div class="kitchen-sum-list">
+              ${entries.length
+                ? entries.map(([lbl, qty]) => `
+                    <div class="kitchen-sum-row">
+                      <span style="color:rgba(246,239,226,0.9);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${escHtml(lbl)}</span>
+                      <span class="kitchen-sum-qty">${qty} шт</span>
+                    </div>
+                  `).join("")
+                : `<div style="font-size:11.5px;color:#C5DB6E;font-weight:700;">Все позиции по текущим заказам отмечены — можно переводить в «Готов».</div>`
+              }
+            </div>
+          ` : ""}
+        </div>
+      `;
+    }
+
+    function ensureDevOrdersLoaded() {
+      if (!rootState.orders || !rootState.orders.length) {
+        rootState.orders = loadPreviewOrders();
+      }
+    }
+
+    function loadOrderChecksMap() {
+      try {
+        return JSON.parse(localStorage.getItem(ORDER_CHECKS_STORAGE) || "{}") || {};
+      } catch (e) {
+        return {};
+      }
+    }
+
+    function saveOrderChecksMap(map) {
+      try {
+        localStorage.setItem(ORDER_CHECKS_STORAGE, JSON.stringify(map));
+      } catch (e) {}
+    }
+
+    function isOrderItemChecked(orderId, idx) {
+      const map = loadOrderChecksMap();
+      return !!(map[String(orderId)] && map[String(orderId)][String(idx)]);
+    }
+
+    function getOrderPackingProgress(order) {
+      const items = Array.isArray(order && order.items) ? order.items : [];
+      const total = items.length;
+      if (!total) return { total: 0, checked: 0, pct: 0, allDone: false };
+      let checked = 0;
+      items.forEach((_, idx) => {
+        if (order.status === "ready" || order.status === "done" || isOrderItemChecked(order.id, idx)) {
+          checked++;
+        }
+      });
+      const pct = Math.round((checked / total) * 100);
+      return { total, checked, pct, allDone: checked === total };
+    }
+
+    function toggleOrderItemCheck(orderId, idx) {
+      const map = loadOrderChecksMap();
+      const key = String(orderId);
+      if (!map[key]) map[key] = {};
+      const next = !map[key][String(idx)];
+      map[key][String(idx)] = next;
+      saveOrderChecksMap(map);
+      playTick(next ? 1040 : 760);
+
+      const order = rootState.orders.find(x => x.id === orderId);
+      if (order && next && order.status === "new") {
+        order.status = "accepted";
+        order.updated_by = rootState.myRole === "root" ? "Root" : "Admin";
+      }
+
+      renderSideNav();
+      if (rootState.section === "control" || rootState.section === "orders") {
+        renderAdminView();
+      }
+      renderCustomerTrackerPill();
+      if (document.getElementById("trackerSheet")?.classList.contains("open") && _trackerViewOrderId === orderId) {
+        renderCustomerTracker();
+      }
+    }
+
+    function markOrderAllPacked(orderId) {
+      const order = rootState.orders.find(x => x.id === orderId);
+      if (!order) return;
+      const map = loadOrderChecksMap();
+      const key = String(orderId);
+      map[key] = {};
+      (order.items || []).forEach((_, idx) => { map[key][String(idx)] = true; });
+      saveOrderChecksMap(map);
+      playTick(1160);
+      rootSetOrderStatus(orderId, "ready");
+      renderCustomerTrackerPill();
+      if (document.getElementById("trackerSheet")?.classList.contains("open") && _trackerViewOrderId === orderId) {
+        renderCustomerTracker();
+      }
+    }
+
+    function setActiveCustomerOrder(orderId) {
+      try {
+        if (orderId) localStorage.setItem(ACTIVE_ORDER_STORAGE, String(orderId));
+        else localStorage.removeItem(ACTIVE_ORDER_STORAGE);
+      } catch (e) {}
+    }
+
+    function getActiveCustomerOrder() {
+      ensureDevOrdersLoaded();
+      let savedId = null;
+      try { savedId = Number(localStorage.getItem(ACTIVE_ORDER_STORAGE) || "0") || null; } catch (e) {}
+      if (savedId) {
+        const found = rootState.orders.find(o => o.id === savedId);
+        if (found) return found;
+      }
+      // In DEV demo, fall back to the newest active order (#12) so Nurik can test customer view immediately
+      if (APP_ENV === "dev") {
+        return rootState.orders.find(o => ["new", "accepted", "ready"].includes(o.status)) || null;
+      }
+      return null;
+    }
+
+    function renderCustomerTrackerPill() {
+      const pill = document.getElementById("trackerMiniPill");
+      if (!pill) return;
+      const o = getActiveCustomerOrder();
+      if (!o || o.status === "cancelled") {
+        pill.style.display = "none";
+        return;
+      }
+      const prog = getOrderPackingProgress(o);
+      const isReady = o.status === "ready" || o.status === "done";
+      pill.classList.toggle("is-ready", isReady);
+      pill.style.display = "inline-flex";
+      const num = String(o.id).padStart(4, "0");
+      pill.innerHTML = `<span class="tracker-pulse-dot"></span><span>#${num} · ${isReady ? "Готов" : `${prog.checked}/${prog.total}`}</span>`;
+    }
+
+    function openCustomerTracker(orderId, isPreview) {
+      ensureDevOrdersLoaded();
+      const target = orderId
+        ? rootState.orders.find(o => o.id === orderId)
+        : getActiveCustomerOrder();
+      if (!target) {
+        showToast("Нет активного заказа для отслеживания");
+        return;
+      }
+      _trackerViewOrderId = target.id;
+      _trackerPreviewMode = !!isPreview;
+      renderCustomerTracker();
+      openSheet("trackerSheet");
+    }
+
+    function renderCustomerTracker() {
+      const box = document.getElementById("trackerContent");
+      if (!box) return;
+      ensureDevOrdersLoaded();
+      const o = rootState.orders.find(x => x.id === _trackerViewOrderId) || getActiveCustomerOrder();
+      if (!o) {
+        box.innerHTML = `<div class="sheet-title">Мой заказ</div><div class="root-note">Заказ не найден.</div>`;
+        return;
+      }
+      const prog = getOrderPackingProgress(o);
+      const num = String(o.id).padStart(4, "0");
+
+      let stepIdx = 0;
+      if (o.status === "done") stepIdx = 3;
+      else if (o.status === "ready") stepIdx = 2;
+      else if (o.status === "accepted" || prog.checked > 0) stepIdx = 1;
+      else stepIdx = 0;
+
+      const statusLabels = {
+        new: "Принят",
+        accepted: "Собираем заказ",
+        ready: "Готов к выдаче",
+        done: "Выполнен",
+        cancelled: "Отменён"
+      };
+      const displayStatus = (o.status === "new" && prog.checked > 0) ? "Собираем заказ" : (statusLabels[o.status] || o.status);
+
+      const steps = ["Принят", "Собираем", "Готов", "Выполнен"];
+      const stepperHtml = steps.map((lbl, idx) => {
+        const cls = idx < stepIdx ? "done" : (idx === stepIdx ? "active" : "");
+        return `
+          <div class="trk-step ${cls}">
+            <div class="trk-step-dot">${idx < stepIdx ? ICONS.check : (idx + 1)}</div>
+            <div class="trk-step-lbl">${lbl}</div>
+          </div>
+        `;
+      }).join("");
+
+      const itemsHtml = (o.items || []).map((it, idx) => {
+        const packed = o.status === "ready" || o.status === "done" || isOrderItemChecked(o.id, idx);
+        return `
+          <div class="trk-item-row">
+            <div style="min-width:0;flex:1;">
+              <div style="font-size:13px;font-weight:800;color:var(--ink);">${escHtml(it.title)}</div>
+              <div style="font-size:11px;color:rgba(44,41,32,0.62);">${escHtml(it.variant || "")} × ${it.qty || 1}</div>
+            </div>
+            <span class="trk-item-state ${packed ? "packed" : "pending"}">
+              ${packed ? ICONS.check + " Упаковано" : "Собирается"}
+            </span>
+          </div>
+        `;
+      }).join("");
+
+      box.innerHTML = `
+        ${_trackerPreviewMode ? `
+          <div class="trk-preview-banner" style="margin-right:42px;">
+            <span>Режим просмотра: так видит клиент</span>
+          </div>
+        ` : ""}
+        <div class="trk-header-row" style="${_trackerPreviewMode ? "" : "padding-top:12px;padding-right:42px;"}">
+          <div>
+            <div style="font-size:11px;font-weight:700;color:rgba(44,41,32,0.55);text-transform:uppercase;letter-spacing:0.06em;">Отслеживание заказа</div>
+            <div class="trk-order-num">Заказ #${num}</div>
+          </div>
+          <span class="trk-status-pill ${o.status === "ready" ? "ready" : ""}">${displayStatus}</span>
+        </div>
+
+        <div class="trk-stepper">${stepperHtml}</div>
+
+        <div class="ctrl-progress-meta">
+          <span>Сборка позиций</span>
+          <b>${prog.checked} из ${prog.total} · ${prog.pct}%</b>
+        </div>
+        <div class="ctrl-progress-bar" style="margin-bottom:12px;">
+          <div class="ctrl-progress-fill" style="width:${prog.pct}%"></div>
+        </div>
+
+        <div class="trk-items-box">
+          ${itemsHtml}
+        </div>
+
+        <div class="trk-meta-box">
+          <div>${ICONS.pin} <b>${o.fulfillment === "pickup" ? "Самовывоз:" : "Доставка:"}</b> ${escHtml(o.address || "Ранняя, 3")}</div>
+          <div>${ICONS.phone} <b>Телефон:</b> ${escHtml(o.phone || "—")}</div>
+          <div style="display:flex;justify-content:space-between;padding-top:4px;border-top:1px dashed rgba(44,41,32,0.14);margin-top:2px;">
+            <span>Сумма заказа</span>
+            <b style="color:var(--tomato);font-family:var(--font-display);font-size:15px;">${fmt(o.total || 0)} UZS</b>
+          </div>
+        </div>
+
+        <div id="trackerExtraActions">
+          ${!_trackerPreviewMode ? `
+            <button type="button" class="repeat-order-btn" style="margin-bottom:8px;" onclick="repeatOrderById(${o.id})">
+              ${ICONS.repeat}<span>Повторить этот заказ</span>
+            </button>
+          ` : ""}
+        </div>
+
+        <button class="sheet-cta" style="margin-top:4px;" onclick="renderCustomerTracker();showToast('Статус заказа обновлён');">
+          Обновить статус
+        </button>
+      `;
+    }
+
+    function renderOrderControlCardHtml(o) {
+      const prog = getOrderPackingProgress(o);
+      const num = String(o.id).padStart(4, "0");
+      const statusTxt = { new: "Новый", accepted: "Собирается", ready: "Готов" }[o.status] || o.status;
+      const itemsHtml = (o.items || []).map((it, idx) => {
+        const checked = o.status === "ready" || isOrderItemChecked(o.id, idx);
+        return `
+          <button type="button" class="ctrl-item-row ${checked ? "checked" : ""}" onclick="toggleOrderItemCheck(${o.id}, ${idx})">
+            <span class="ctrl-checkbox">${checked ? ICONS.check : ""}</span>
+            <span class="ctrl-item-main">
+              <div class="ctrl-item-title">${escHtml(it.title)}</div>
+              <div class="ctrl-item-sub">${escHtml(it.variant || "")}</div>
+            </span>
+            <span class="ctrl-item-qty">×${it.qty || 1}</span>
+          </button>
+        `;
+      }).join("");
+
+      return `
+        <div class="ctrl-card ${prog.allDone ? "all-done" : ""}">
+          <div class="ctrl-head">
+            <div>
+              <div style="font-weight:800;font-size:13.5px;color:var(--ink);">Заказ #${num} · ${escHtml(o.full_name || "Клиент")}</div>
+              <div style="font-size:11px;color:rgba(44,41,32,0.62);margin-top:2px;">${ICONS.pin} ${escHtml(o.address || "Самовывоз")} · ${fmt(o.total || 0)} UZS</div>
+            </div>
+            <span class="root-badge ${o.status === "ready" ? "root" : "admin"}">${statusTxt}</span>
+          </div>
+
+          <div class="ctrl-progress-meta">
+            <span>Прогресс сборки</span>
+            <b>Собрано ${prog.checked} из ${prog.total} (${prog.pct}%)</b>
+          </div>
+          <div class="ctrl-progress-bar">
+            <div class="ctrl-progress-fill" style="width:${prog.pct}%"></div>
+          </div>
+
+          <div class="ctrl-checklist">${itemsHtml}</div>
+
+          <div class="ctrl-actions">
+            <button type="button" class="root-mini-btn ghost" onclick="openCustomerTracker(${o.id}, true)">
+              ${ICONS.eye}<span>Как видит клиент</span>
+            </button>
+            ${o.status !== "ready"
+              ? `<button type="button" class="root-mini-btn ${prog.allDone ? "dark" : "ghost"}" onclick="markOrderAllPacked(${o.id})">${ICONS.check}<span>${prog.allDone ? "Готов к выдаче" : "Всё собрано → Готов"}</span></button>`
+              : `<button type="button" class="root-mini-btn dark" onclick="rootSetOrderStatus(${o.id}, 'done')">${ICONS.check}<span>Выдать заказ</span></button>`
+            }
+          </div>
+        </div>
+      `;
+    }
+
+    const STOCK_STORAGE_KEY = "di_pasta_prod_stock_v1";
+    const _openStockProducts = new Set();
+
+    function loadStockMap() {
+      try {
+        return JSON.parse(localStorage.getItem(STOCK_STORAGE_KEY) || "{}") || {};
+      } catch (e) {
+        return {};
+      }
+    }
+
+    function saveStockMap(map) {
+      try {
+        localStorage.setItem(STOCK_STORAGE_KEY, JSON.stringify(map));
+      } catch (e) {}
+    }
+
+    function getVariantStockInfo(pid, vi) {
+      const map = loadStockMap();
+      const entry = map[`${pid}:${vi}`];
+      if (!entry) return { available: true, qty: null, inStock: true };
+      const available = entry.available !== false;
+      const qty = (entry.qty === null || entry.qty === undefined || entry.qty === "") ? null : Math.max(0, Math.floor(Number(entry.qty) || 0));
+      const inStock = available && (qty === null || qty > 0);
+      return { available, qty, inStock };
+    }
+
+    function setVariantStock(pid, vi, available, qty) {
+      const map = loadStockMap();
+      const key = `${pid}:${vi}`;
+      const normQty = (qty === null || qty === undefined || qty === "") ? null : Math.max(0, Math.floor(Number(qty) || 0));
+      const normAvail = normQty === 0 ? false : !!available;
+      if (normAvail && normQty === null) {
+        delete map[key];
+      } else {
+        map[key] = { available: normAvail, qty: normQty };
+      }
+      saveStockMap(map);
+
+      // Trim cart if stock dropped below cart qty
+      if (!normAvail || normQty === 0) {
+        delete state.cart[key];
+      } else if (normQty !== null && (state.cart[key] || 0) > normQty) {
+        state.cart[key] = normQty;
+      }
+
+      renderCartCounters();
+      renderDishes();
+      if (rootState.section === "products") renderAdminView();
+    }
+
+    function toggleVariantAvailable(pid, vi) {
+      const cur = getVariantStockInfo(pid, vi);
+      playTick(cur.inStock ? 740 : 1040);
+      if (cur.inStock) {
+        setVariantStock(pid, vi, false, cur.qty === null ? 0 : cur.qty);
+      } else {
+        setVariantStock(pid, vi, true, cur.qty === 0 ? null : cur.qty);
+      }
+    }
+
+    function stepVariantStockQty(pid, vi, delta) {
+      const cur = getVariantStockInfo(pid, vi);
+      const base = cur.qty === null ? (cur.inStock ? 5 : 0) : cur.qty;
+      const next = Math.max(0, base + delta);
+      playTick(delta > 0 ? 1020 : 780);
+      setVariantStock(pid, vi, next > 0, next);
+    }
+
+    function onVariantStockInput(pid, vi, raw) {
+      const trimmed = String(raw || "").trim();
+      if (trimmed === "" || trimmed === "∞") {
+        setVariantStock(pid, vi, true, null);
+        return;
+      }
+      const num = Math.max(0, Math.floor(Number(trimmed) || 0));
+      setVariantStock(pid, vi, num > 0, num);
+    }
+
+    function deductVariantStock(pid, vi, boughtQty) {
+      const cur = getVariantStockInfo(pid, vi);
+      if (cur.qty === null) return;
+      const next = Math.max(0, cur.qty - (Number(boughtQty) || 1));
+      setVariantStock(pid, vi, next > 0, next);
+    }
+
+    function toggleProductStockPanel(pid) {
+      if (_openStockProducts.has(pid)) _openStockProducts.delete(pid);
+      else _openStockProducts.add(pid);
+      playTick(900);
+      renderAdminView();
+    }
+
+    function renderProductStockPanelHtml(p) {
+      const rows = (p.variants || []).map((vr, vi) => {
+        const st = getVariantStockInfo(p.id, vi);
+        const inpVal = st.qty === null ? "" : String(st.qty);
+        return `
+          <div class="stock-var-row ${st.inStock ? "" : "is-oos"}">
+            <span class="stock-var-name">${escHtml(vr.label.ru)}</span>
+            <div class="stock-controls">
+              <button type="button" class="stock-toggle-btn ${st.inStock ? "" : "off"}" onclick="toggleVariantAvailable('${escapeAttr(p.id)}', ${vi})">${st.inStock ? "Есть" : "Нет"}</button>
+              <div class="stock-qty-wrap">
+                <button type="button" class="stock-qty-btn" onclick="stepVariantStockQty('${escapeAttr(p.id)}', ${vi}, -1)">−</button>
+                <input class="stock-qty-input" inputmode="numeric" placeholder="∞" value="${inpVal}" onchange="onVariantStockInput('${escapeAttr(p.id)}', ${vi}, this.value)" />
+                <button type="button" class="stock-qty-btn" onclick="stepVariantStockQty('${escapeAttr(p.id)}', ${vi}, 1)">+</button>
+              </div>
+              <button type="button" class="stock-inf-btn" title="Без ограничения (много)" onclick="setVariantStock('${escapeAttr(p.id)}', ${vi}, true, null)">∞</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+      return `<div class="stock-panel">${rows}</div>`;
+    }
+
     function renderAdminView() {
       const box = document.getElementById("rootContent");
       const titleEl = document.getElementById("adminTopTitle");
@@ -4747,6 +6265,7 @@
 
       const titles = {
         orders: "Заказы",
+        control: "Контроль заказов",
         products: "Товары и меню",
         rbac: "RBAC · Доступ",
         archive: "Архив заказов"
@@ -4772,11 +6291,31 @@
           </div>
           ${activeOrders.length ? activeOrders.map(o => renderOrderCardHtml(o, true)).join("") : `<div class="root-card"><div class="root-note">Активных заказов сейчас нет.</div></div>`}
         `;
+      } else if (rootState.section === "control") {
+        ensureDevOrdersLoaded();
+        const activeOrders = rootState.orders.filter(o => ["new", "accepted", "ready"].includes(o.status));
+        html += `
+          <div class="root-row" style="margin-bottom:10px;">
+            <div style="font-size:12px;font-weight:800;">Сборка заказов (${activeOrders.length})</div>
+            <button class="root-mini-btn ghost" onclick="fetchRootOverview()">${ICONS.refresh}<span>Обновить</span></button>
+          </div>
+          <div id="kitchenSummarySlot">${renderKitchenSummaryHtml(activeOrders)}</div>
+          ${activeOrders.length
+            ? activeOrders.map(o => renderOrderControlCardHtml(o)).join("")
+            : `<div class="root-card"><div class="root-note">Нет активных заказов для сборки.</div></div>`
+          }
+        `;
       } else if (rootState.section === "products") {
         if (rootState.composer) {
           const c = rootState.composer;
           const varRows = c.variants.map((v, i) => `
             <div class="composer-var-row">
+              <div class="composer-var-photo-wrap">
+                <button type="button" class="composer-var-photo-btn ${v.img ? "has-img" : ""}" onclick="triggerComposerVarFile(${i})" title="${v.img ? "Заменить фото фасовки" : "Прикрепить фото к этой фасовке"}">
+                  ${v.img ? `<img src="${escapeAttr(v.img)}" alt="" />` : ICONS.image}
+                </button>
+                ${v.img ? `<button type="button" class="composer-var-photo-clear" onclick="clearComposerVarPhoto(${i})" title="Убрать фото фасовки">×</button>` : ""}
+              </div>
               <input class="composer-pill-field" value="${escapeAttr(v.label)}" placeholder="Фасовка (напр. 400г)" oninput="composerVarChanged(${i}, 'label', this.value)" />
               <input class="composer-pill-field" type="number" value="${v.price || ""}" placeholder="Цена (сум)" oninput="composerVarChanged(${i}, 'price', this.value)" />
               <button type="button" class="root-mini-btn danger icon-only" onclick="composerRemoveVariant(${i})" ${c.variants.length <= 1 ? "disabled style='opacity:0.35'" : ""} title="Удалить фасовку">${ICONS.x}</button>
@@ -4785,6 +6324,7 @@
 
           html += `
             <input type="file" id="composerFileInput" accept="image/*" style="display:none;" onchange="if(this.files[0])handleComposerImageFile(this.files[0]);this.value='';" />
+            <input type="file" id="composerVarFileInput" accept="image/*" style="display:none;" onchange="if(this.files[0])handleComposerVarImageFile(this.files[0]);this.value='';" />
 
             <div id="composerStageSlot">${buildComposerStageHtml(c)}</div>
 
@@ -4843,6 +6383,13 @@
           `;
           PRODUCTS.forEach((p, idx) => {
             const firstPrice = (p.variants && p.variants[0]) ? p.variants[0].price : 0;
+            const oosCount = (p.variants || []).filter((_, vi) => !getVariantStockInfo(p.id, vi).inStock).length;
+            const limitedCount = (p.variants || []).filter((_, vi) => {
+              const s = getVariantStockInfo(p.id, vi);
+              return s.inStock && s.qty !== null;
+            }).length;
+            const isStockOpen = _openStockProducts.has(p.id);
+            const stockBtnLabel = oosCount > 0 ? `Нет: ${oosCount}` : (limitedCount > 0 ? `Остатки` : `Наличие`);
             html += `
               <div class="root-card">
                 <div class="root-row" style="align-items:center;">
@@ -4854,12 +6401,14 @@
                     </div>
                   </div>
                   <div style="display:flex;gap:4px;flex-shrink:0;">
+                    <button class="root-mini-btn ${oosCount > 0 ? "danger" : (isStockOpen ? "dark" : "ghost")}" style="padding:5px 8px;font-size:10.5px;" onclick="toggleProductStockPanel('${escapeAttr(p.id)}')">${stockBtnLabel}</button>
                     <button class="root-mini-btn ghost icon-only" title="Поднять выше" onclick="rootMoveProduct(${idx}, -1)" ${idx === 0 ? "disabled style='opacity:0.35'" : ""}>${ICONS.up}</button>
                     <button class="root-mini-btn ghost icon-only" title="Опустить ниже" onclick="rootMoveProduct(${idx}, 1)" ${idx === PRODUCTS.length - 1 ? "disabled style='opacity:0.35'" : ""}>${ICONS.down}</button>
                     <button class="root-mini-btn ghost icon-only" title="Редактировать" onclick="openProductComposer(${idx})">${ICONS.edit}</button>
                     <button class="root-mini-btn danger icon-only" title="Удалить" onclick="rootDeleteProduct(${idx})">${ICONS.trash}</button>
                   </div>
                 </div>
+                ${isStockOpen ? renderProductStockPanelHtml(p) : ""}
               </div>
             `;
           });
@@ -4928,6 +6477,7 @@
     syncMenuFromServer();
     initAccessControl();
     applyLang();
+    renderCustomerTrackerPill();
   </script>
 </body>
 </html>
